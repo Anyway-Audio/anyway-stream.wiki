@@ -12,7 +12,7 @@ In short: RAVENNA devices, other makers' AES67 devices, IGMP-snooping and PTP-aw
 
 ## Contributing
 
-Read [CONTRIBUTING.md](https://github.com/TheChaseFiore/paradiso/blob/main/CONTRIBUTING.md) first. It covers the licence (MPL 2.0), signing commits off, what not to copy from other implementations or the standards, keeping private network detail out of anything you commit, and the checks to run before a pull request.
+Read [CONTRIBUTING.md](https://github.com/TheChaseFiore/paradiso/blob/main/CONTRIBUTING.md) first. It covers the licence (AGPL-3.0-or-later from the release after 0.1.0-beta.2; MPL 2.0 before), the contributor licence agreement ([CLA.md](https://github.com/TheChaseFiore/paradiso/blob/main/CLA.md), signed once by adding your GitHub login to `CLA-SIGNATURES`), signing commits off, what not to copy from other implementations or the standards, keeping private network detail out of anything you commit, and the checks to run before a pull request.
 
 Related docs:
 

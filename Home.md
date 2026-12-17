@@ -47,6 +47,6 @@ The full platform table and the list of what is not built are in the [README](ht
 - Every command and flag: [docs/COMMAND.md](https://github.com/TheChaseFiore/paradiso/blob/main/docs/COMMAND.md)
 - Changes: [CHANGELOG.md](https://github.com/TheChaseFiore/paradiso/blob/main/CHANGELOG.md)
 - Security reports: [SECURITY.md](https://github.com/TheChaseFiore/paradiso/blob/main/SECURITY.md) (privately, not in a public issue)
-- Licence: Mozilla Public License 2.0
+- Licence: GNU Affero General Public License 3.0 or later from the release after 0.1.0-beta.2; Mozilla Public License 2.0 for releases already published (MIT or Apache-2.0 up to 0.1.0-alpha.2). Commercial licences: [COMMERCIAL.md](https://github.com/TheChaseFiore/paradiso/blob/main/COMMERCIAL.md)
 
 Draws on: README.md, docs/STATUS.md, docs/stability.md (links on each page below).
