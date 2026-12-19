@@ -1,4 +1,4 @@
-**[Paradiso](Home)**
+**[Anyway Stream](Home)**
 
 - [Home](Home)
 - [Getting started](Getting-started)
@@ -24,4 +24,5 @@
 **Project**
 
 - [Contributing and help wanted](Contributing-and-help-wanted)
-- [Repository](https://github.com/TheChaseFiore/paradiso)
+- [Repository](https://github.com/Anyway-Audio/anyway-stream)
+- [Reference (docs/)](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/README.md)

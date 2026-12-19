@@ -7,14 +7,14 @@ SMPTE ST 2022-7 sends every packet twice, on two separate networks. A receiver t
 Read this first.
 
 - **Sending** is built. **Receiving** is built in the library only. The command and the sound cards do not receive two legs yet.
-- Everything is tested on loopback only, Paradiso to Paradiso. No hardware, no second network and no other maker's ST 2022-7 gear has been tried.
+- Everything is tested on loopback only, Anyway Stream to Anyway Stream. No hardware, no second network and no other maker's ST 2022-7 gear has been tried.
 - Windows and macOS forms of the socket options that keep each leg on its own interface are built for but never run.
 - 1.0 needs ST 2022-7. It is not finished.
 
 ## Send on two networks
 
 ```
-paradiso send --interface 192.0.2.10 --secondary-interface 198.51.100.10
+anyway send --interface 192.0.2.10 --secondary-interface 198.51.100.10
 ```
 
 Each packet is built once, and the same bytes go out on the first leg and then on the second. The stream is announced as one description with both legs (`a=group:DUP`, ST 2110-10 clause 8.5). The second leg goes to `--secondary-dest` (default: a 239.69.x.y group made from its own address) on `--secondary-port` (default: `--port`).
@@ -29,7 +29,7 @@ Rules:
 For a test, you can send both copies out of one interface:
 
 ```
-paradiso send --interface 192.0.2.10 --secondary-dest 239.69.99.99
+anyway send --interface 192.0.2.10 --secondary-dest 239.69.99.99
 ```
 
 That protects against nothing but a lost packet on one network. It is meant for testing a receiver.
@@ -38,8 +38,8 @@ That protects against nothing but a lost packet on one network. It is meant for 
 
 `ReceiveSession::start_redundant` receives one stream on two to four legs and plays each packet from whichever leg brings it first (ST 2022-7 clause 7 and Annex A). Class A (default, 10 ms difference allowed) and Class B (50 ms) are built. Class C is refused.
 
-Not in the command: `paradiso receive` reads only the first section of the description, so it takes the first leg.
+Not in the command: `anyway receive` reads only the first section of the description, so it takes the first leg.
 
-More limits are in the README sections "Sending on two networks (ST 2022-7)" and "Receiving on two networks (ST 2022-7), library only".
+Every limit, for sending and receiving, is in [docs/st2022-7.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2022-7.md).
 
-Draws on: [README.md](https://github.com/TheChaseFiore/paradiso/blob/main/README.md) (the two ST 2022-7 sections), [docs/COMMAND.md](https://github.com/TheChaseFiore/paradiso/blob/main/docs/COMMAND.md), [docs/stability.md](https://github.com/TheChaseFiore/paradiso/blob/main/docs/stability.md).
+Draws on: [docs/st2022-7.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2022-7.md), [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md), [docs/stability.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/stability.md).

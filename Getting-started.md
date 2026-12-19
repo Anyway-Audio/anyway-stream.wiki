@@ -1,6 +1,6 @@
 # Getting started
 
-This page takes you from nothing to hearing an AES67 device and sending it a tone. It follows the repository's own first-hour guide, which says it has not yet been tried by someone using only that page. The same is true of this wiki page, so expect rough edges. Tell us where it fails.
+This page takes you from nothing to hearing an AES67 device and sending it a tone. It follows the repository's own [first-hour guide](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/first-hour.md), which says it has not yet been tried by someone using only that page. The same is true of this wiki page, so expect rough edges. Tell us where it fails.
 
 ## What you need
 
@@ -11,36 +11,47 @@ This page takes you from nothing to hearing an AES67 device and sending it a ton
 
 ## Install
 
-1. Install Rust 1.88 or later with rustup.
-2. Install what the sound code needs to build.
-   - Fedora: `sudo dnf install gcc alsa-lib-devel`
-   - Debian, Ubuntu, Raspberry Pi OS: `sudo apt install build-essential libasound2-dev`
-   - macOS: `xcode-select --install`
-3. Install the command. Pre-releases must be named:
+**A prebuilt binary** (Linux on x86-64 and arm64, macOS on Apple silicon), no Rust needed. The script picks the right archive, checks it against the release's `SHA256SUMS`, and installs `anyway` into `~/.local/bin`. It never runs `sudo`:
 
 ```
-cargo install paradiso-cli@0.1.0-beta.2
+curl -fsSL https://raw.githubusercontent.com/Anyway-Audio/anyway-stream/main/scripts/install.sh -o install.sh
+less install.sh      # read it first
+sh install.sh
 ```
 
-The first install takes minutes, because it downloads the crates and the crates.io index. The program is `~/.cargo/bin/paradiso`.
+The Mac binary is not notarized yet: installed by the script it runs as it is, but a copy fetched with a browser is stopped by Gatekeeper. A Windows `.zip` is on the release page too, but Windows is **not supported yet**.
 
-Or build it from a clone:
+**Or from crates.io**, with Rust 1.88 or later and what the sound code needs to build:
+
+- Fedora: `sudo dnf install gcc alsa-lib-devel`
+- Debian, Ubuntu, Raspberry Pi OS: `sudo apt install build-essential libasound2-dev`
+- macOS: `xcode-select --install`
+
+Pre-releases must be named:
 
 ```
-git clone https://github.com/TheChaseFiore/paradiso && cd paradiso
-cargo build --release -p paradiso-cli
+cargo install anyway-cli@0.1.0-beta.4
 ```
 
-The program is then `target/release/paradiso`.
+The first install takes minutes, because it downloads the crates and the crates.io index. The program is `~/.cargo/bin/anyway`.
 
-Check it runs with `paradiso --help`.
+**Or build it from a clone:**
+
+```
+git clone https://github.com/Anyway-Audio/anyway-stream && cd anyway-stream
+cargo build --release -p anyway-cli
+```
+
+The program is then `target/release/anyway`. Every way to install, and what each leaves out (the binaries have no PipeWire sound card, for one): [docs/install.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/install.md).
+
+Check it runs with `anyway --help`.
 
 ## Linux: permission and firewall
 
-PTP uses UDP ports 319 and 320, which Linux keeps for root. `send` also wants real-time scheduling. Give the program both, in one command:
+PTP uses UDP ports 319 and 320, which Linux keeps for root. `send` also wants real-time scheduling. Give the program both, in one command, naming where it was installed (`~/.local/bin/anyway` from the script, `~/.cargo/bin/anyway` from cargo):
 
 ```
-sudo setcap cap_net_bind_service,cap_sys_nice+ep ~/.cargo/bin/paradiso
+sudo setcap cap_net_bind_service,cap_sys_nice+ep ~/.local/bin/anyway
 ```
 
 Repeat this after every reinstall or rebuild. A second `setcap` replaces the first, so always give both in one line.
@@ -56,18 +67,26 @@ Without IGMP, the stream stops after about a minute. These settings last until t
 
 macOS needs neither step.
 
+## Check the machine and the network
+
+```
+anyway doctor --interface 192.0.2.10
+```
+
+`anyway doctor` (0.1.0-beta.4 and later) listens for 5 seconds and prints one line per check (`OK`, `WARN`, `FAIL` or `SKIP`), each with a one-line fix: wired or Wi-Fi, link speed, Energy-Efficient Ethernet, multicast, PTP clocks on every domain, and more. It sends no PTP and changes no setting. `--long` listens 130 seconds, long enough to hear an IGMP querier (run it with `sudo` for that check). Paste its output into a report.
+
 ## Find your interface
 
 ```
-paradiso interfaces
+anyway interfaces
 ```
 
-Each line shows a name, an address and the link kind: `wired`, `wifi` or `unknown`. Pick the wired one. This wiki writes its address as `192.0.2.10`; use yours. If you leave `--interface` out, Paradiso takes the first interface with an IPv4 address, which may be the wrong one on a laptop. Name it every time.
+Each line shows a name, an address and the link kind: `wired`, `wifi` or `unknown`. Pick the wired one. This wiki writes its address as `192.0.2.10`; use yours. If you leave `--interface` out, Anyway Stream takes the first interface with an IPv4 address, which may be the wrong one on a laptop. Name it every time.
 
 ## See streams
 
 ```
-paradiso discover --interface 192.0.2.10
+anyway discover --interface 192.0.2.10
 ```
 
 It listens for up to 35 seconds and prints one line per stream. Wait for the whole time: devices repeat their announcements about every 30 seconds. A Dante device only announces a stream once a multicast flow exists for it, so make one in Dante Controller first.
@@ -75,10 +94,10 @@ It listens for up to 35 seconds and prints one line per stream. Wait for the who
 ## Listen
 
 ```
-paradiso receive "NAME" --interface 192.0.2.10 --no-serve --play
+anyway receive "NAME" --interface 192.0.2.10 --no-serve --play
 ```
 
-`NAME` is part of the name that `discover` printed. If it fits more than one stream, Paradiso lists them and stops: use more of the name. The audio plays on the default sound output. Stop with Ctrl-C.
+`NAME` is part of the name that `discover` printed. If it fits more than one stream, Anyway Stream lists them and stops: use more of the name. The audio plays on the default sound output. Stop with Ctrl-C.
 
 Once a second, a status line is printed. Read it like this:
 
@@ -91,18 +110,18 @@ Once a second, a status line is printed. Read it like this:
 ## Send a tone
 
 ```
-paradiso send --interface 192.0.2.10 --name "My Tone" --no-serve --tone 440 --level -20 --channels 2
+anyway send --interface 192.0.2.10 --name "My Tone" --no-serve --tone 440 --level -20 --channels 2
 ```
 
 This announces a stream called "My Tone" and sends a 440 Hz sine at -20 dBFS on two channels, as L24 at 48 kHz with 1 ms packets. In Dante Controller it appears as an AES67 transmitter. Subscribe a receiving channel of your device to it. Lower the volume first.
 
 ## What `--no-serve` means
 
-PTP is the network's clock. Normally a device is the clock and Paradiso only follows it. With `--no-serve`, Paradiso never offers time. Leave it off only when no other PTP clock is on the network: then Paradiso serves time as a clock of last resort, on a wired link. See [PTP basics and domains](PTP-basics-and-domains).
+PTP is the network's clock: the best clock on the network leads and the others follow. By default, on a wired link, Anyway Stream serves time whenever its own clock is the best one heard. It announces itself honestly as a computer's clock (priority1 250), so a Dante device in AES67 mode (249 on the project's bench) or a GPS-locked grandmaster (128) leads, and Anyway Stream follows. With `--no-serve` it only follows and never offers time. See [PTP basics and domains](PTP-basics-and-domains).
 
 ## Next
 
 - [Receive a stream](Receive-a-stream), [Send a stream](Send-a-stream)
 - Something wrong? [Troubleshooting](Troubleshooting)
 
-Draws on: [docs/first-hour.md](https://github.com/TheChaseFiore/paradiso/blob/main/docs/first-hour.md), [README.md](https://github.com/TheChaseFiore/paradiso/blob/main/README.md), [docs/TROUBLESHOOTING.md](https://github.com/TheChaseFiore/paradiso/blob/main/docs/TROUBLESHOOTING.md).
+Draws on: [docs/first-hour.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/first-hour.md), [docs/install.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/install.md), [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md) (`doctor`), [docs/TROUBLESHOOTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/TROUBLESHOOTING.md).
