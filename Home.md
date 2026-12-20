@@ -4,6 +4,8 @@ Anyway Stream is AES67 audio over IP, written in Rust. It is a library first. It
 
 AES67 is the standard that lets audio devices from different makers send sound to each other over an ordinary network. If you have a Dante device with AES67 mode turned on, or another AES67 device, Anyway Stream can listen to it and send to it.
 
+> **Looking to install something and route audio?** As a user you want **Anyway Route**: one command on a Raspberry Pi, Linux or a Mac gives you a routing page for your AES67 and Dante devices. See [Install Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). This project is a library and developer tools underneath it.
+
 ## Who it is for
 
 - People who want to hear or record an AES67 stream from a computer.
