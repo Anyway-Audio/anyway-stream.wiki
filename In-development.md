@@ -8,6 +8,6 @@
 - **A stream analyzer** that reads a network capture and says what is wrong with a stream.
 - **Links between sites** over a VPN or the internet, with a larger buffer, repair of lost packets, and encryption.
 - **The Windows sound card.** The driver's first stage is built. It is not joined to the audio engine.
-- **Shared crates in one repository.** `anyway-dns`, `anyway-stream-proto` and `anyway-ptp-servo` are moving to [Anyway Base](https://github.com/Anyway-Audio/anyway-base), under the same names.
+- **Shared crates in one repository.** `anyway-dns`, `anyway-stream-proto` and `anyway-ptp-servo` now come from [Anyway Base](https://github.com/Anyway-Audio/anyway-base), under the same names (0.1.0-beta.8). Anyway Stream moves over to them with its next release.
 
 What is out now: [CHANGELOG](https://github.com/Anyway-Audio/anyway-stream/blob/main/CHANGELOG.md). Every product's plan: [roadmap](https://anyway.audio/roadmap/).
