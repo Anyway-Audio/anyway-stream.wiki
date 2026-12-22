@@ -11,17 +11,20 @@
 - [PTP clocks, simply](PTP-basics-and-domains)
 - [Firewalls and switches](Firewalls-and-switches)
 - [Dante and other AES67 devices](Dante-and-other-AES67-devices)
+- [Links between sites](Links-between-sites)
 
 **Go further**
 
 - [Redundant streams](ST-2022-7-redundancy)
 - [Use it as a sound card](Use-it-as-a-sound-card)
 - [Sample rates and formats](Sample-rates-and-formats)
-- [Card clock tools](Card-clock-tools)
+- [Clock tools (Linux)](Clock-tools-on-Linux)
+- [Keep to the standard](Keep-to-the-standard)
 
 **Help**
 
 - [Troubleshooting](Troubleshooting)
+- [Check a download](Verify-a-download)
 - [FAQ](FAQ)
 - [Glossary](Concepts)
 

@@ -33,6 +33,17 @@ What Anyway Stream has been run on. Each line is one run on one set of gear, not
 | Intel Mac | No | |
 | Windows 11 | Partly | Tests pass inside one computer. Not supported |
 
+## New in 0.1.0-beta.9
+
+| What | Status | What was seen |
+|---|---|---|
+| [Links between sites](Links-between-sites) | Partly | Hours inside one computer, with made-up losses. 5 minutes between a Mac and a Linux laptop over Tailscale |
+| [`anyway ptp sys`](Clock-tools-on-Linux) | Partly | Inside one computer. How exact it is has not been measured |
+| Path delay between neighbours (`p2p`) | Partly | Inside one computer, against `ptp4l` |
+| [Build attestations](Verify-a-download) | Tested | The script and the commands on that page were run on 0.1.0-beta.9, on Linux |
+
+The long runs in the other tables were made with earlier versions.
+
 ## Networks
 
 | Network | Status | What was seen |

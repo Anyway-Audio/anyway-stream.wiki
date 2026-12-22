@@ -21,6 +21,9 @@ The first takes 5 seconds. The second takes 130 and also hears the switch's IGMP
 | A stream plays, then stops after about a minute | [It stops after a minute](#it-stops-after-a-minute) |
 | `PTP no master`, or it never says `PTP locked` | [The clock does not lock](#the-clock-does-not-lock) |
 | This computer leads the clock and should not | [The clock does not lock](#the-clock-does-not-lock) |
+| After an update, a clock is refused, or two clocks lead | An old list of allowed leaders. [Make it again](PTP-basics-and-domains#new-clock-identities-from-010-beta9) |
+| `... departs from ...`, and it stops | `--conformance` refuses that flag. [Keep to the standard](Keep-to-the-standard) |
+| A link between sites does not connect, or drops out | [Links between sites](Links-between-sites#when-it-does-not-work) |
 | `lost` or `late` climbs | [Lost or late packets](#lost-or-late-packets) |
 | Crackles at a Dante device | [Crackles at a Dante device](#crackles-at-a-dante-device) |
 | It receives, but I hear nothing | [Silence](#silence) |

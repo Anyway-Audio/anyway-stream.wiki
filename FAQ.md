@@ -19,10 +19,16 @@ No. It lists them with `!` and refuses them.
 10 ms from the time stamp to the playout by default, plus what your sound card needs.
 
 **Is it AES67 compliant? Is it certified?**
-Nobody has certified it. It implements AES67, with the departures listed in [Standards and departures](Standards-and-departures).
+Nobody has certified it. It implements AES67, with the departures listed in [Standards and departures](Standards-and-departures). We publish [our own assessment](Keep-to-the-standard#our-statement-for-aes67) for AES67, requirement by requirement.
 
 **Does it work across the internet?**
-No. AES67 is for a local network, and nothing here encrypts the audio. See [In development](In-development).
+Between two sites joined by a VPN, yes: [Links between sites](Links-between-sites). The link itself does not encrypt the audio, so without a VPN, no.
+
+**I updated, and my list of allowed clock leaders stopped working.**
+Clocks have new identities from 0.1.0-beta.9. Make the list again: [the steps](PTP-basics-and-domains#new-clock-identities-from-010-beta9).
+
+**Is there a 0.1.0-beta.8?**
+No. It was tagged and never released. 0.1.0-beta.9 has what it was to have.
 
 **Windows?**
 Not supported yet. It builds and passes its tests on loopback.

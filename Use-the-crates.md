@@ -1,15 +1,15 @@
 # Use the crates
 
-For Rust programmers. Every example here was compiled against the crates on crates.io, version 0.1.0-beta.7.
+For Rust programmers. Every example here was compiled against the crates on crates.io, `anyway-stream` 0.1.0-beta.9 with the Anyway Base crates at 0.1.0-beta.10.
 
 | Crate | Use it to | No standard library? |
 |---|---|---|
-| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.7) | Find, receive and send streams; run a PTP clock | No |
-| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.7) | Play and capture on sound devices | No |
-| [`anyway-stream-proto`](https://docs.rs/anyway-stream-proto/0.1.0-beta.7) | Read and write RTP, SDP, SAP and PTP messages | Yes, with `alloc` |
-| [`anyway-ptp-servo`](https://docs.rs/anyway-ptp-servo/0.1.0-beta.7) | Steer a clock from measured offsets | Yes |
-| [`anyway-dns`](https://docs.rs/anyway-dns/0.1.0-beta.4) | Multicast DNS and DNS-SD | Yes, with `alloc` |
-| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.7) | Join a sound card to streams | No |
+| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.9) | Find, receive and send streams; run a PTP clock | No |
+| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.9) | Play and capture on sound devices | No |
+| [`anyway-stream-proto`](https://docs.rs/anyway-stream-proto/0.1.0-beta.10) | Read and write RTP, SDP, SAP and PTP messages | Yes, with `alloc` |
+| [`anyway-ptp-servo`](https://docs.rs/anyway-ptp-servo/0.1.0-beta.10) | Steer a clock from measured offsets | Yes |
+| [`anyway-dns`](https://docs.rs/anyway-dns/0.1.0-beta.10) | Multicast DNS and DNS-SD | Yes, with `alloc` |
+| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.9) | Join a sound card to streams | No |
 
 Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development files.
 
@@ -18,8 +18,16 @@ Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development f
 Name the exact version. Cargo does not pick a pre-release by itself, and any beta may change the API.
 
 ```
-cargo add anyway-stream@=0.1.0-beta.7
+cargo add anyway-stream@=0.1.0-beta.9
 ```
+
+`anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one.
+
+```
+cargo add anyway-stream-proto@0.1.0-beta.10
+```
+
+**Coming from 0.1.0-beta.7?** A `match` on `phc_tools::ServoKind` needs a `_` arm, `phc_tools::make_servo` takes an oscillator, and `phc_tools::sys::Method` has a new variant. If your program sets `PtpConfig::allowed_grandmasters`, [make that list again](PTP-basics-and-domains#new-clock-identities-from-010-beta9), and show the user what `PtpService::allow_list_warning` says. The rest: [CHANGELOG](https://github.com/Anyway-Audio/anyway-stream/blob/main/CHANGELOG.md).
 
 `anyway-stream-proto` and `anyway-dns` are frozen: no breaking change is planned before 1.0. The rest may still change. See [docs/stability.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/stability.md).
 

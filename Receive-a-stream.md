@@ -30,6 +30,8 @@ anyway receive "Mixer" --interface 192.0.2.30 --stream-clock --play
 
 `--stream-clock` times the stream from its own packets. It plays with a steady delay, but not in step with wired devices. Use 5 or 6 GHz.
 
+From 0.1.0-beta.9 it keeps its place when the network's path changes, for example when you walk to another access point. Before, it started over, with a jump. If the path gets shorter, the delay stays as it was: start the command again for the shorter one.
+
 ## When the network carries no announcements
 
 ```

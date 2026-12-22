@@ -2,11 +2,13 @@
 
 What Anyway Stream implements, and where it departs. It was written against the text of the standards, clause by clause. **Nobody has certified it, and we do not claim that it meets every clause.** Numbers are clause numbers.
 
+To turn departures off, use `--conformance`: [Keep to the standard](Keep-to-the-standard). Our AES67 statement, requirement by requirement, is [there](Keep-to-the-standard#our-statement-for-aes67) too.
+
 | Standard | In short |
 |---|---|
 | AES67-2023 | Implements it, with the departures below |
 | SMPTE ST 2110-30:2025 | Implements levels A to CX. Level A is shown against hardware, the rest inside one computer |
-| SMPTE ST 2110-10:2022 | Implements what an audio device needs. No IPv6 |
+| SMPTE ST 2110-10:2022 | Implements what an audio device needs. No IPv6. `TSMODE` and `TSDELAY` are written only with `--timestamp-mode` |
 | SMPTE ST 2110-31:2022 | Implements AES3 in AM824. Sends and plays PCM only |
 | SMPTE ST 2022-7:2019 | Implements sending and receiving, classes A and B. Not class C |
 | IEEE 1588-2019 (PTP) | Implements an ordinary clock, with the departures below |
@@ -16,15 +18,19 @@ What Anyway Stream implements, and where it departs. It was written against the 
 
 ## PTP
 
-| The standard | Anyway Stream | `--aes67-defaults` follows the standard? |
+| The standard | Anyway Stream | Off with `--conformance anyway,aes67=strict`? |
 |---|---|---|
 | priority1 is 128 by default (AES67 A.2.2) | 250, so a computer ranks behind real devices | Yes |
 | Announce every 2 s by default (AES67 A.2.2) | Every second | Yes |
 | A leader is dropped after 3 missed Announces (AES67 A.2.2) | After 4, and never under 6 s | Yes |
-| A better clock takes over at once (1588 9.3.3) | It follows until locked, then takes over, so the time does not jump | No |
-| A clock may lead as soon as its leader is gone (1588 9.2.6.12) | It waits, up to 64 s, while a better clock heard lately may return | No |
-| A worse Announce from the leader counts at once | Only the second in a row counts | No |
-| Path delay measured between neighbours (1588 11.4) | Not in this release. Only end to end | No |
+| A better clock takes over at once (1588 9.3.3) | It follows until locked, then takes over, so the time does not jump | Yes |
+| A clock may lead as soon as its leader is gone (1588 9.2.6.12) | It waits, up to 64 s, while a better clock heard lately may return | Yes |
+| A worse Announce from the leader counts at once | Only the second in a row counts | Yes |
+| All port states of the full state machine (1588 9.2.5) | Three are not built | No |
+| Time comes from PTP (AES67 4.0) | With no lock after 15 s, a stream is played by its own timing | Yes |
+| A receiver does not join a stream of another PTP domain (AES67 8.2) | It joins that domain | No |
+
+Path delay is measured end to end by default, and between neighbours with `--ptp-delay-mechanism p2p`.
 
 Messages with transportSpecific bit 0 set (1588-2008 D.4) are ignored.
 
@@ -36,7 +42,7 @@ Messages with transportSpecific bit 0 set (1588-2008 D.4) are ignored.
 | IPv6 (ST 2110-10 recommends it) | Not built |
 | Unicast set-up by SIP (AES67 clause 10.1) | Not built. Exchange SDP instead |
 | Sender timing at 125 µs packets | Inside the required 17 packet times on Linux, inside one computer. The recommended 1 packet time is not shown |
-| DSCP marks and IGMP | Set. Not yet checked on the wire |
+| DSCP marks and IGMP | Set. Checked on the packets between two networks made inside one computer. Not on a real switch |
 | SAP announcements (RFC 2974 3.1, 3.2) | Every 30 s, as AES67 devices do, not every 300 s. A stream is forgotten after at most an hour |
 | L20 and F32 | Outside AES67. Off unless you ask |
 
@@ -45,7 +51,7 @@ Messages with transportSpecific bit 0 set (1588-2008 D.4) are ignored.
 - [ST 2110-30, clause by clause](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2110-30.md)
 - [Where PTP departs, and why](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/how-it-works.md#ptp-where-the-defaults-depart-from-aes67-and-ieee-1588)
 - [What is not built](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/how-it-works.md#not-built-yet)
-
-No conformance statement (the PICS of AES67 Annex G) is published yet.
+- [The AES67 statement](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/aes67.md): our own assessment, in the form of AES67's Annex G
+- [Every known departure, by standard](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/README.md)
 
 Control standards (AES70, NMOS): [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki/Standards-and-departures).

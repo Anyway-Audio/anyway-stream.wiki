@@ -18,7 +18,7 @@ less install.sh      # read it first
 sh install.sh
 ```
 
-It checks the download and puts `anyway` in `~/.local/bin`. It never runs `sudo`. On Linux it needs glibc 2.35 or later (Debian 12, Ubuntu 22.04) and the ALSA library (`libasound2`, or `libasound2t64` on newer Debian and Ubuntu).
+It checks the download ([how, and how to check more](Verify-a-download)) and puts `anyway` in `~/.local/bin`. It never runs `sudo`. On Linux it needs glibc 2.35 or later (Debian 12, Ubuntu 22.04) and the ALSA library (`libasound2`, or `libasound2t64` on newer Debian and Ubuntu).
 
 **From crates.io**, with Rust 1.95 or later. Name the version, because it is a pre-release:
 
@@ -27,7 +27,7 @@ sudo dnf install gcc alsa-lib-devel               # Fedora
 sudo apt install build-essential libasound2-dev   # Debian, Ubuntu, Raspberry Pi OS
 xcode-select --install                            # Mac
 
-cargo install anyway-cli@0.1.0-beta.7 --locked
+cargo install anyway-cli@0.1.0-beta.9 --locked
 ```
 
 **Windows:** the release page has a `.zip`, but Windows is not supported yet.
@@ -43,6 +43,8 @@ sudo setcap cap_net_bind_service,cap_sys_nice+ep ~/.local/bin/anyway
 ```
 
 Use `~/.cargo/bin/anyway` if you installed with cargo. Run the line again after every update.
+
+**Updating from 0.1.0-beta.7 or older?** If you keep a list of allowed clock leaders, read [this](PTP-basics-and-domains#new-clock-identities-from-010-beta9) first.
 
 Then open the firewall: [Firewalls and switches](Firewalls-and-switches). A Mac needs neither step.
 

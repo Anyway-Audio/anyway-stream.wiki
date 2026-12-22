@@ -11,6 +11,7 @@ This page is for every Anyway product.
 | UDP 9875 | SAP, stream announcements | All |
 | UDP 5353 | Multicast DNS: RAVENNA streams, engines, `.local` names | All |
 | IGMP (a protocol, not a port) | Keeping multicast streams coming | All |
+| UDP 5010 | A [link between sites](Links-between-sites), at the end that listens. Open it on the VPN only, **never** on your router | Anyway Stream |
 | TCP 8080 | The routing page | Anyway Route |
 | TCP 65000, 65001 | AES70 control | Anyway Route |
 | TCP 3212 | NMOS, only with `--nmos` | Anyway Route |
@@ -69,7 +70,7 @@ Listening works on 5 and 6 GHz if the access point sends multicast to each clien
 ## Protect the clock
 
 - Keep audio on its own network or VLAN, away from guests.
-- Do not route PTP (224.0.1.129, UDP 319 and 320) between sites.
+- Do not route PTP (224.0.1.129, UDP 319 and 320) between sites. A [link](Links-between-sites) does not carry it.
 - Where the switch can, let only the grandmaster's port offer time.
 - Turn off ports nobody uses.
 

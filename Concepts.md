@@ -10,9 +10,11 @@ The words of network audio, in plain language. This is the shared glossary for e
 
 **Channel.** One signal in a stream. Stereo is two channels.
 
+**Attestation.** A signed note that says who built a file, and from what. See [Check a download](Verify-a-download).
+
 **Class A, B, C.** In ST 2022-7, how far apart in time the two copies of a stream may be.
 
-**Clock identity.** The eight-byte name of a PTP clock, often made from its network card's address.
+**Clock identity.** The eight-byte name of a PTP clock. Many are made from the network card's address. Those of Anyway Stream begin with `3A-A3-F8` from 0.1.0-beta.9 on.
 
 **Dante.** Audinate's audio-over-IP system. Many Dante devices can also speak AES67, in "AES67 mode".
 
@@ -64,4 +66,8 @@ The words of network audio, in plain language. This is the shared glossary for e
 
 **Virtual sound card.** A sound card that programs see, whose channels are network streams.
 
+**Traceable time.** Time that comes from a true source, such as GPS. A clock says of itself whether its time is traceable.
+
 **VLAN.** A separate network inside a switch.
+
+**VPN.** A private tunnel between computers over the internet. Tailscale and WireGuard are two.

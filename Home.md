@@ -4,7 +4,9 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.7.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+**Newest release: 0.1.0-beta.9.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+
+> **Before you update: do you keep a list of clocks that may lead?** Every Anyway Stream clock has a new PTP identity from 0.1.0-beta.9, so an old list refuses the clock it should allow. [What to do, step by step](PTP-basics-and-domains#new-clock-identities-from-010-beta9). If you never made such a list, you need to do nothing.
 
 ## Start here
 
@@ -19,11 +21,14 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 | Send on two networks at once | [Redundant streams (ST 2022-7)](ST-2022-7-redundancy) |
 | Give programs a network sound card | [Use it as a sound card](Use-it-as-a-sound-card) |
 | Change the rate or the format | [Sample rates and formats](Sample-rates-and-formats) |
-| Keep a computer's clock on a network card's clock | [Card clock tools](Card-clock-tools) |
+| Send audio to another site over a VPN | [Links between sites](Links-between-sites) |
+| Set a Linux computer's clock from PTP | [Clock tools (Linux)](Clock-tools-on-Linux) |
+| Check that a download is ours | [Check a download](Verify-a-download) |
 | Fix a problem | [Troubleshooting](Troubleshooting), [FAQ](FAQ) |
 | Look up a word | [Glossary](Concepts) |
 | See what has been tested | [Compatibility](Compatibility) |
 | See which parts of the standards it follows | [Standards and departures](Standards-and-departures) |
+| Turn the departures off | [Keep to the standard](Keep-to-the-standard) |
 | Use the library | [Use the crates](Use-the-crates) |
 | See what is being built | [In development](In-development) |
 

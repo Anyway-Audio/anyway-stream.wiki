@@ -37,6 +37,8 @@ Use a sound card: [Use it as a sound card](Use-it-as-a-sound-card).
 
 A stream to one address (unicast) is not announced. Write its description with `--sdp-out stream.sdp` and give that file to the receiver.
 
+**Do not send to a public address.** The stream is neither encrypted nor repaired on the way, and the command warns you. For another site, use a [link](Links-between-sites). `--ttl N` sets how many routers the packets may pass.
+
 ## A send needs a clock
 
 - **A better clock is heard:** `send` follows it.
