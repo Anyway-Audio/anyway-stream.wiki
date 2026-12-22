@@ -39,5 +39,3 @@ AES67's "1 ms" at 44.1 kHz is 48 frames, about 1.088 ms. The other packet times 
 - A stream whose receive buffer would pass 64 MiB (for example more than 256 channels at 48 kHz) is refused.
 - Integer sound cards (16, 24 or 32-bit) and float cards both work. Output is clamped to full scale, and samples that are not numbers become silence. `--card-headroom` lets a float card have samples beyond full scale.
 - A 24-bit recording of a float stream is clipped at full scale. Use `--record-format f32` to keep every sample.
-
-Draws on: [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md), [docs/formats.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/formats.md), [docs/sound-cards.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/sound-cards.md), [docs/TROUBLESHOOTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/TROUBLESHOOTING.md).

@@ -1,17 +1,16 @@
 # Getting started
 
-This page takes you from nothing to hearing an AES67 device and sending it a tone. It follows the repository's own [first-hour guide](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/first-hour.md), which says it has not yet been tried by someone using only that page. The same is true of this wiki page, so expect rough edges. Tell us where it fails.
+From nothing to hearing an AES67 stream and sending a tone.
 
-## What you need
+## You need
 
-- A computer with a wired network port (built in, or a USB adapter). Wi-Fi is not enough for sending, or for following PTP. (Listening over Wi-Fi is possible: see [Receive a stream](Receive-a-stream).)
-- A network switch that the computer and the device both plug into.
-- One AES67 device. The one the project was written against is a Dante device with AES67 mode turned on in Dante Controller, **and restarted afterwards**. Turning it on and not restarting leaves it silent.
-- If the switch is managed and has an AES67 or pro-AV profile, turn it on. See [Troubleshooting](Troubleshooting).
+- A computer with a wired network port. A USB adapter is fine.
+- A switch that the computer and your audio device both plug into.
+- One AES67 device, or a second computer with Anyway Stream. A Dante device needs AES67 mode: see [Dante and other AES67 devices](Dante-and-other-AES67-devices).
 
-## Install
+## 1. Install the `anyway` command
 
-**A prebuilt binary** (Linux on x86-64 and arm64, macOS on Apple silicon), no Rust needed. The script picks the right archive, checks it against the release's `SHA256SUMS`, and installs `anyway` into `~/.local/bin`. It never runs `sudo`:
+**Linux (x86-64, arm64, Raspberry Pi OS 64-bit) and Mac (Apple silicon).** No Rust needed:
 
 ```
 curl -fsSL https://raw.githubusercontent.com/Anyway-Audio/anyway-stream/main/scripts/install.sh -o install.sh
@@ -19,109 +18,83 @@ less install.sh      # read it first
 sh install.sh
 ```
 
-The Mac binary is not notarized yet: installed by the script it runs as it is, but a copy fetched with a browser is stopped by Gatekeeper. A Windows `.zip` is on the release page too, but Windows is **not supported yet**.
+It checks the download and puts `anyway` in `~/.local/bin`. It never runs `sudo`. On Linux it needs glibc 2.35 or later (Debian 12, Ubuntu 22.04) and the ALSA library (`libasound2`, or `libasound2t64` on newer Debian and Ubuntu).
 
-**Or from crates.io**, with Rust 1.88 or later and what the sound code needs to build:
-
-- Fedora: `sudo dnf install gcc alsa-lib-devel`
-- Debian, Ubuntu, Raspberry Pi OS: `sudo apt install build-essential libasound2-dev`
-- macOS: `xcode-select --install`
-
-Pre-releases must be named:
+**From crates.io**, with Rust 1.95 or later. Name the version, because it is a pre-release:
 
 ```
-cargo install anyway-cli@0.1.0-beta.4
+sudo dnf install gcc alsa-lib-devel               # Fedora
+sudo apt install build-essential libasound2-dev   # Debian, Ubuntu, Raspberry Pi OS
+xcode-select --install                            # Mac
+
+cargo install anyway-cli@0.1.0-beta.7 --locked
 ```
 
-The first install takes minutes, because it downloads the crates and the crates.io index. The program is `~/.cargo/bin/anyway`.
+**Windows:** the release page has a `.zip`, but Windows is not supported yet.
 
-**Or build it from a clone:**
+Neither way includes the sound cards. For those see [Use it as a sound card](Use-it-as-a-sound-card). Every detail is in [docs/install.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/install.md).
 
-```
-git clone https://github.com/Anyway-Audio/anyway-stream && cd anyway-stream
-cargo build --release -p anyway-cli
-```
+## 2. Linux only: permission and firewall
 
-The program is then `target/release/anyway`. Every way to install, and what each leaves out (the binaries have no PipeWire sound card, for one): [docs/install.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/install.md).
-
-Check it runs with `anyway --help`.
-
-## Linux: permission and firewall
-
-PTP uses UDP ports 319 and 320, which Linux keeps for root. `send` also wants real-time scheduling. Give the program both, in one command, naming where it was installed (`~/.local/bin/anyway` from the script, `~/.cargo/bin/anyway` from cargo):
+PTP uses UDP ports 319 and 320, which Linux keeps for root. Sending also wants real-time priority. Give the program both in one line:
 
 ```
 sudo setcap cap_net_bind_service,cap_sys_nice+ep ~/.local/bin/anyway
 ```
 
-Repeat this after every reinstall or rebuild. A second `setcap` replaces the first, so always give both in one line.
+Use `~/.cargo/bin/anyway` if you installed with cargo. Run the line again after every update.
 
-If the machine has a firewall, allow PTP and IGMP:
+Then open the firewall: [Firewalls and switches](Firewalls-and-switches). A Mac needs neither step.
 
-```
-sudo firewall-cmd --add-port=319-320/udp
-sudo firewall-cmd --add-protocol=igmp
-```
-
-Without IGMP, the stream stops after about a minute. These settings last until the firewall reloads or the machine restarts. A stricter firewall zone needs more ports: see [Troubleshooting](Troubleshooting).
-
-macOS needs neither step.
-
-## Check the machine and the network
-
-```
-anyway doctor --interface 192.0.2.10
-```
-
-`anyway doctor` (0.1.0-beta.4 and later) listens for 5 seconds and prints one line per check (`OK`, `WARN`, `FAIL` or `SKIP`), each with a one-line fix: wired or Wi-Fi, link speed, Energy-Efficient Ethernet, multicast, PTP clocks on every domain, and more. It sends no PTP and changes no setting. `--long` listens 130 seconds, long enough to hear an IGMP querier (run it with `sudo` for that check). Paste its output into a report.
-
-## Find your interface
+## 3. Find your wired interface
 
 ```
 anyway interfaces
 ```
 
-Each line shows a name, an address and the link kind: `wired`, `wifi` or `unknown`. Pick the wired one. This wiki writes its address as `192.0.2.10`; use yours. If you leave `--interface` out, Anyway Stream takes the first interface with an IPv4 address, which may be the wrong one on a laptop. Name it every time.
+Each line has a name, an address, and `wired`, `wifi` or `unknown`. This wiki writes the wired address as `192.0.2.10`. Put yours in its place, every time.
 
-## See streams
+## 4. Check the computer and the network
+
+```
+anyway doctor --interface 192.0.2.10
+```
+
+It prints `OK`, `WARN`, `FAIL` or `SKIP` for each check, with a one-line fix. It changes nothing and sends no PTP. More: [Troubleshooting](Troubleshooting#first-run-anyway-doctor).
+
+## 5. See what is on the network
 
 ```
 anyway discover --interface 192.0.2.10
 ```
 
-It listens for up to 35 seconds and prints one line per stream. Wait for the whole time: devices repeat their announcements about every 30 seconds. A Dante device only announces a stream once a multicast flow exists for it, so make one in Dante Controller first.
+Wait the full 35 seconds. Devices repeat their announcements about every 30 seconds.
 
-## Listen
+## 6. Listen
 
 ```
 anyway receive "NAME" --interface 192.0.2.10 --no-serve --play
 ```
 
-`NAME` is part of the name that `discover` printed. If it fits more than one stream, Anyway Stream lists them and stops: use more of the name. The audio plays on the default sound output. Stop with Ctrl-C.
+`NAME` is part of a name that `discover` printed. Stop with Ctrl-C. A status line appears each second:
 
-Once a second, a status line is printed. Read it like this:
+| In the line | Good |
+|---|---|
+| `PTP locked` | Yes. It takes a few seconds |
+| `pkt/s` | 1000, for the usual 1 ms packets |
+| `lost`, `late` | 0 on a wire |
+| `peak` | The loudest sample in the last second |
 
-- `PTP locked` is what you want. `PTP unlocked` means the clock has not locked yet, which takes a few seconds.
-- `pkt/s` is 1000 for 1 ms packets. 0 means the stream stopped.
-- `lost` should stay at 0 on a wired link.
-- `late` should stay at 0. If it climbs, the network is delaying audio.
-- `peak` is the loudest sample in the last second.
-
-## Send a tone
+## 7. Send a tone
 
 ```
 anyway send --interface 192.0.2.10 --name "My Tone" --no-serve --tone 440 --level -20 --channels 2
 ```
 
-This announces a stream called "My Tone" and sends a 440 Hz sine at -20 dBFS on two channels, as L24 at 48 kHz with 1 ms packets. In Dante Controller it appears as an AES67 transmitter. Subscribe a receiving channel of your device to it. Lower the volume first.
+This sends 440 Hz at -20 dBFS. Turn the receiver down first, then subscribe it to "My Tone".
 
-## What `--no-serve` means
-
-PTP is the network's clock: the best clock on the network leads and the others follow. By default, on a wired link, Anyway Stream serves time whenever its own clock is the best one heard. It announces itself honestly as a computer's clock (priority1 250), so a Dante device in AES67 mode (249 on the project's bench) or a GPS-locked grandmaster (128) leads, and Anyway Stream follows. With `--no-serve` it only follows and never offers time. See [PTP basics and domains](PTP-basics-and-domains).
+`--no-serve` means this computer follows the network's clock and never leads. With no other clock on the network, `send --no-serve` stops after 15 seconds. Then leave `--no-serve` out, and this computer leads. See [PTP clocks, simply](PTP-basics-and-domains).
 
 ## Next
 
-- [Receive a stream](Receive-a-stream), [Send a stream](Send-a-stream)
-- Something wrong? [Troubleshooting](Troubleshooting)
-
-Draws on: [docs/first-hour.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/first-hour.md), [docs/install.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/install.md), [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md) (`doctor`), [docs/TROUBLESHOOTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/TROUBLESHOOTING.md).
+[Receive a stream](Receive-a-stream) · [Send a stream](Send-a-stream) · [Troubleshooting](Troubleshooting)

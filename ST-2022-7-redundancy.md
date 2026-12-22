@@ -1,45 +1,66 @@
-# ST 2022-7 redundancy
+# Redundant streams (ST 2022-7)
 
-SMPTE ST 2022-7 sends every packet twice, on two separate networks. A receiver takes whichever copy arrives first. If one network fails, the audio goes on.
+Send every packet twice, over two networks. The receiver plays whichever copy comes first. A failed cable, switch or network then costs no audio.
 
-## Status
+**Status:** sending and receiving are in the command and the library. All tests so far ran on one computer, Anyway to Anyway. Two real networks and other makers' gear are untried.
 
-Read this first.
+## You need
 
-- **Sending** is built. **Receiving** is built in the library only. The command and the sound cards do not receive two legs yet.
-- Everything is tested on loopback only, Anyway Stream to Anyway Stream. No hardware, no second network and no other maker's ST 2022-7 gear has been tried.
-- Windows and macOS forms of the socket options that keep each leg on its own interface are built for but never run.
-- 1.0 needs ST 2022-7. It is not finished.
+- Two network ports on each end, on **two separate** switches. Two cables to one switch protect only the cables.
+- Different addresses on each network, for example `192.0.2.x` and `198.51.100.x`.
 
-## Send on two networks
+## Send
 
 ```
-anyway send --interface 192.0.2.10 --secondary-interface 198.51.100.10
+anyway send --interface 192.0.2.10 --secondary-interface 198.51.100.10 --name "Main mix"
 ```
 
-Each packet is built once, and the same bytes go out on the first leg and then on the second. The stream is announced as one description with both legs (`a=group:DUP`, ST 2110-10 clause 8.5). The second leg goes to `--secondary-dest` (default: a 239.69.x.y group made from its own address) on `--secondary-port` (default: `--port`).
+- The first network also carries PTP.
+- The second copy goes to its own group, on the same port. `--secondary-dest` and `--secondary-port` change that.
+- The stream is announced once, with both copies in one description.
+- If one network fails, only that copy stops. It comes back by itself.
 
-Rules:
-
-- Legs that are alike in both source address and destination are refused (ST 2110-10 clause 8.5).
-- Both legs go to multicast groups, or both to unicast addresses. One of each is refused.
-- If one leg's sends fail or its interface goes away, that leg alone is held and opened again. The other keeps sending.
-- PTP runs on `--interface` (the first leg) only. There is no flag to choose another.
-
-For a test, you can send both copies out of one interface:
+## Receive
 
 ```
-anyway send --interface 192.0.2.10 --secondary-dest 239.69.99.99
+anyway --interface 192.0.2.20 receive "Main mix" --secondary-interface 198.51.100.20 --play
 ```
 
-That protects against nothing but a lost packet on one network. It is meant for testing a receiver.
+It says which copy is which. Each status line then ends like this:
 
-## Receive two legs (library only)
+```
+| legs A 0 missed / B 0 missed | 0 filled in | protected
+```
 
-`ReceiveSession::start_redundant` receives one stream on two to four legs and plays each packet from whichever leg brings it first (ST 2022-7 clause 7 and Annex A). Class A (default, 10 ms difference allowed) and Class B (50 ms) are built. Class C is refused.
+| Word | Meaning |
+|---|---|
+| `missed` | Packets that copy lost |
+| `filled in` | Packets one copy saved for the other |
+| `silent`, `never heard` | That network brings nothing |
+| `disagrees` | That network brings a different stream. Check the cabling |
+| `protected` | Both copies are good |
+| `NOT protected` | One copy is gone. You hear audio, but a second fault will be heard |
 
-Not in the command: `anyway receive` reads only the first section of the description, so it takes the first leg.
+| Flag | Use |
+|---|---|
+| `--redundancy-class b` | The two paths differ by up to 50 ms. The default, `a`, allows 10 ms |
+| `--primary-only` | Take only the first copy |
 
-Every limit, for sending and receiving, is in [docs/st2022-7.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2022-7.md).
+## Try it on one computer
 
-Draws on: [docs/st2022-7.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2022-7.md), [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md), [docs/stability.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/stability.md).
+These two commands send both copies out of one port. That proves the receiver, and protects nothing.
+
+```
+anyway send --interface 192.0.2.10 --secondary-dest 239.69.99.99 --name "Test"
+anyway --interface 192.0.2.10 receive "Test"
+```
+
+## Limits
+
+- PTP runs on the first network only. If that network fails, the sender carries on by its own crystal until PTP is back.
+- With `--stream-clock` there is one short gap if the faster copy fails.
+- The sound cards take and send one copy only.
+- Class C (450 ms) is refused.
+- Both networks must be trusted. A bad sender on either one can take the stream over.
+
+In Anyway Route: [Redundant routes](https://github.com/Anyway-Audio/anyway-route/wiki/Redundant-routes). Every rule: [docs/st2022-7.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2022-7.md).

@@ -1,145 +1,90 @@
 # Troubleshooting
 
-Every fix here comes from the repository's troubleshooting guide, which was written from a small test setup. A fix marked "not tried" in the guide is reasoning only. If nothing helps, open an issue with the bug report form and say which section you tried.
+Find your symptom. Fixes marked *(untried)* are reasoning, not something we have seen work.
 
 ## First: run `anyway doctor`
 
 ```
 anyway doctor --interface 192.0.2.10
-sudo anyway doctor --interface 192.0.2.10 --long
+sudo ~/.local/bin/anyway doctor --interface 192.0.2.10 --long
 ```
 
-In 0.1.0-beta.4 and later, `doctor` checks most of what this page covers in one go (wired or Wi-Fi, link speed and duplex, Energy-Efficient Ethernet, multicast, PTP clocks on every domain, duplicate clock identities, and with `sudo ... --long` an IGMP querier) and prints a one-line fix for each problem it finds. It sends no PTP and changes no setting. Paste its output into any report. What each check means: [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md#anyway-doctor).
+The first takes 5 seconds. The second takes 130 and also hears the switch's IGMP querier. Each line is `OK`, `WARN`, `FAIL` or `SKIP`, with a one-line fix. It sends no PTP and changes no setting. What each check means: [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md#anyway-doctor).
 
-## Which interface?
+## Find your symptom
 
-Without `--interface`, Anyway Stream takes the first interface with an IPv4 address and prints:
+| Symptom | Go to |
+|---|---|
+| `error: PTP needs UDP ports 319 and 320 ...` | [Permission](#permission-linux) |
+| `Real-time scheduling was refused` | [Permission](#permission-linux) |
+| `discover` lists nothing | [Nothing is found](#nothing-is-found) |
+| A stream plays, then stops after about a minute | [It stops after a minute](#it-stops-after-a-minute) |
+| `PTP no master`, or it never says `PTP locked` | [The clock does not lock](#the-clock-does-not-lock) |
+| This computer leads the clock and should not | [The clock does not lock](#the-clock-does-not-lock) |
+| `lost` or `late` climbs | [Lost or late packets](#lost-or-late-packets) |
+| Crackles at a Dante device | [Crackles at a Dante device](#crackles-at-a-dante-device) |
+| It receives, but I hear nothing | [Silence](#silence) |
+| `more than one stream is named like that` | Give the whole name, or `"NAME@192.0.2.20"` |
+| A stream is marked `!` | [Receive a stream](Receive-a-stream#a-stream-marked-) |
+
+## Permission (Linux)
 
 ```
-Using interface {name} ({address}); choose another with --interface
+sudo setcap cap_net_bind_service,cap_sys_nice+ep ~/.local/bin/anyway
 ```
 
-If that is not the interface on the audio network (Wi-Fi next to a wired adapter, a VPN, a container bridge), nothing else will work. `anyway interfaces` lists the choices. Pass the address: `--interface 192.0.2.10`.
-
-## Linux: permission for PTP's ports
-
-```
-error: PTP needs UDP ports 319 and 320, and this system refused port 319 ...
-```
-
-Give the program both permissions in one command:
-
-```
-sudo setcap cap_net_bind_service,cap_sys_nice+ep target/release/anyway
-```
-
-A rebuild or reinstall removes them. A second `setcap` replaces the first rather than adding to it. macOS does not ask for this.
-
-## Real-time scheduling refused
-
-You may see `Real-time scheduling was refused; packet timing will be looser.` The command carries on, but timing under load suffers. On Linux the fix is `cap_sys_nice`, given with the same `setcap` line.
-
-## "No audio" checklist
-
-1. Right interface? (See above.)
-2. Is the device in AES67 mode, and was it **restarted** afterwards?
-3. Did you create a multicast flow for the stream? A Dante device announces a stream only once a multicast flow exists.
-4. Does `anyway discover --interface ADDR` list the stream? Wait the whole 35 seconds.
-5. Is the firewall open? (Next section.)
-6. Is the status line `PTP locked`? If not, see [PTP basics and domains](PTP-basics-and-domains).
-7. Does `pkt/s` read 1000 for 1 ms packets? If it reads 0, see "starts, then stops" below.
-8. Do `lost` and `late` stay at 0 on a wired link? If not, check the switch.
-9. Is the sound output the right one? `anyway devices` lists them, and `--device` picks one.
-10. Is the stream marked `!` in `discover`? (See below.)
+Give both in one line: a second `setcap` replaces the first. Run it again after every update.
 
 ## Nothing is found
 
-`discover` listens for 35 seconds (`--seconds` changes it) and prints:
+1. **The interface.** Without `--interface`, `anyway` takes the first one it finds, which may be Wi-Fi or a VPN. `anyway interfaces` lists them. Name the wired one.
+2. **Time.** Wait the full 35 seconds.
+3. **The firewall.** See [Firewalls and switches](Firewalls-and-switches).
+4. **The device.** A Dante device needs AES67 mode, a restart, and an AES67 multicast flow. See [Dante and other AES67 devices](Dante-and-other-AES67-devices).
+5. **The network.** Both ends must be on the same VLAN.
 
-```
-+ {stream}  from {address}
-- "{name}" withdrawn
-! {stream left out}  from {address}
-```
+## It stops after a minute
 
-`receive "name"` ends with `error: no stream named like "{name}" was found; heard: [...]` if nothing matches.
+`pkt/s` falls to 0, `lost` stays at 0, and PTP stays locked. The switch has stopped sending the stream. Two causes:
 
-If nothing is heard:
+- **Your firewall drops IGMP.** Let it in: [Firewalls and switches](Firewalls-and-switches).
+- **The switch has IGMP snooping but no querier.** Turn on one querier, or turn snooping off. *(untried)*
 
-1. **The interface.** See above.
-2. **The firewall.** On Fedora Workstation the default zone opens UDP 1025 and up, so only PTP needs opening. Stricter zones need more. For a test session, on the wired interface's zone:
+## The clock does not lock
 
-```
-sudo firewall-cmd --add-port=319-320/udp     # PTP
-sudo firewall-cmd --add-port=9875/udp        # SAP
-sudo firewall-cmd --add-port=5004/udp        # the audio
-sudo firewall-cmd --add-port=5353/udp        # multicast DNS (RAVENNA browsing)
-sudo firewall-cmd --add-protocol=igmp        # or a stream stops after about a minute
-```
+1. Same domain on both ends? The usual one is 0.
+2. UDP 319 and 320 open?
+3. Same network? PTP does not cross routers.
+4. Older gear? Try `--ptp-minor-version 0`.
 
-Without `--permanent` these last until the firewall reloads or the machine restarts. Other firewalls need the same ports and IGMP.
+If this computer says `took over as grandmaster` and a device should lead, it cannot hear that device. The cause is almost always 1, 2 or 3. `--no-serve` stops it from leading meanwhile.
 
-3. **The device is not in AES67 mode.** A Dante device announces AES67 streams over SAP only when AES67 mode is on in Dante Controller, and only for streams made as AES67 (multicast).
-4. **RAVENNA devices** are found over multicast DNS, which needs UDP 5353. If the command prints `Not looking for RAVENNA sessions: {error}`, another program may hold the port. SAP streams are still found. Without multicast at all, use `--dns-domain`, `--rtsp` or `--sdp` (see [Receive a stream](Receive-a-stream)). No RAVENNA device has been tried yet.
-5. **The switch.** See the next section.
+What the other clock lines mean: [PTP clocks, simply](PTP-basics-and-domains#alarms-and-what-to-do).
 
-## A stream starts, then stops after about a minute
+## Lost or late packets
 
-The status line shows `0 pkt/s`, PTP stays locked, and nothing counts as lost. The network is cutting off multicast. Two causes:
+- **On a wire:** run `doctor`. Look at link speed, duplex and Energy-Efficient Ethernet. Try another cable and port.
+- **`late` climbs but `lost` is 0:** raise the delay, for example `--link-offset-ms 20`.
+- **On Wi-Fi:** use 5 or 6 GHz and `--stream-clock`, and set the access point to send multicast to each client separately.
 
-- **The machine's firewall drops IGMP.** The switch or router asks who still wants each multicast group. If the machine never answers, the network stops sending. Fix on Fedora: `sudo firewall-cmd --add-protocol=igmp`.
-- **IGMP snooping with no querier.** A switch that snoops IGMP sends a group only to ports that asked for it. With snooping on and no querier on the network, memberships lapse. Turn on a querier (a router, or a switch set to be one), or turn snooping off. This fix is the guide's reasoning and was not tried.
+## Crackles at a Dante device
 
-## PTP does not lock
+If `anyway send` says its packets leave on time, look at the PTP jitter it prints. Above about 10 µs on a wire, the switch is likely disturbing PTP. Turn on its AES67 or pro-AV profile. On one switch that cured it.
 
-See [PTP basics and domains](PTP-basics-and-domains): no master heard (domain, firewall, another network), this machine took over when you expected it to follow (add `--no-serve`), or a master that announces but sends no Sync.
+A busy computer, battery power and some USB adapters also add jitter.
 
-## Late or lost packets on Wi-Fi
+## Silence
 
-Receiving over Wi-Fi works only for listening or measuring, and only with the stream timed from its own packets:
+1. Does `peak` move? If it says `-inf` or stays very low, the sender sends silence.
+2. If `peak` moves, the sound card is wrong. List outputs with `anyway devices`, then choose one with `--device`.
+3. A `PTP locked` line missing? See above.
 
-```
-anyway receive "name" --interface 192.0.2.30 --stream-clock --play
-```
+## The cable was pulled, or the computer slept
 
-The status line then reads `stream-timed`. Use the 5 or 6 GHz band. If the access point can send multicast to each client separately, turn that on. The delay rises when packets run late, and says so. Lost audio is faded at its edges and counted.
-
-Over Wi-Fi, Anyway Stream never serves PTP, and a stream sent over Wi-Fi reaches a Dante receiver in pieces. Send from a wired interface.
-
-## A stream marked "!" in discover
-
-It is listed so you know it is there, but not received. The reason follows the `!`:
-
-- **Protected (SRTP).** Its audio is encrypted. Anyway Stream cannot decrypt it, and refuses it rather than play noise. Turn the sender's encryption off.
-- **Over a limit:** a sample rate above 384 kHz, or a receive buffer that would pass 64 MiB.
-- **A transport profile or encoding this build cannot read.**
-
-## More than one stream with that name
-
-```
-error: more than one stream is named like that: ...
-```
-
-Give the whole name as `discover` prints it, or `NAME@ADDRESS`: `anyway receive "Mix@192.0.2.20"`.
-
-## Crunchy or stuttering audio at a Dante device
-
-If a Dante device plays your stream with crackles, while `send` reports its packets on time and PTP locked, but the PTP jitter is high on a wired link, the switch may be interfering with PTP. If the switch has an AES67 or pro-AV profile, turn it on. The guide records a clear improvement in one test with one maker's switch. A USB network adapter, a loaded machine and battery power can also add jitter, so measure on an idle machine on mains power.
-
-## The network interface went away, or the machine slept
-
-The library is built to notice both and recover without a restart. A receive holds its playout (the silence is counted as the sleep's, or as the interface being away, not as lost), joins the stream again once the interface's address is back, and plays a sender that comes back. A sleep discards stale PTP messages and relocks. Most of this is tested in simulation and on loopback. On hardware, one run of 2026-12-16 (an x86-64 laptop with a USB network adapter, a hardware sender) recovered from our cable pulled, the sender's cable pulled, the sender power-cycled and a 71 s suspend, with no restart of the command and no packet lost, playing again 1.3 to 1.6 s after the sender's new description ([docs/hardware-results.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/hardware-results.md#measured)). How each case works and its known limits: [docs/how-it-works.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/how-it-works.md#when-the-machine-sleeps). Reports of either happening during a run are welcome.
-
-## Dante specifics
-
-- Turn AES67 mode on in Dante Controller, **and restart the device**.
-- A device announces a stream only once a multicast flow is created for it.
-- AES67 mode on Dante devices is multicast only, so unicast cannot be tried with them.
-- On a Mac with both Wi-Fi and a wired adapter up, Dante Controller may listen on Wi-Fi only and miss Anyway Stream's announcements. Put it on the wired interface.
-- A managed switch with an AES67 or pro-AV profile: turn it on.
+It should come back by itself. On one laptop with a hardware sender, both pulled cables, a power-cycled sender and a 71-second sleep all recovered with no restart. If yours does not, please report it.
 
 ## Still stuck
 
-Open an issue with the bug report form: <https://github.com/Anyway-Audio/anyway-stream/issues/new/choose>. It asks for the version, the system, the network, the command and its closing lines. Replace addresses, host names and clock identities you want to keep private before you paste. Security problems go privately: see [SECURITY.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/SECURITY.md).
+Open an issue: <https://github.com/Anyway-Audio/anyway-stream/issues/new/choose>. Paste what `doctor` says. First replace addresses, names and clock identities you want to keep private.
 
-Draws on: [docs/TROUBLESHOOTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/TROUBLESHOOTING.md), [docs/first-hour.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/first-hour.md).
+Longer explanations: [docs/TROUBLESHOOTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/TROUBLESHOOTING.md). Report security problems privately: [SECURITY.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/SECURITY.md).

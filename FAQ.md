@@ -1,0 +1,37 @@
+# FAQ
+
+**Do I need this, or Anyway Route?**
+To route audio from a web page, [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki). To receive, send or test from a terminal, or to write a program, Anyway Stream.
+
+**Does it work with Dante?**
+With Dante devices in AES67 mode. See [Dante and other AES67 devices](Dante-and-other-AES67-devices).
+
+**Does it work over Wi-Fi?**
+Listening, yes, with `--stream-clock`. Sending and the clock, no.
+
+**Will it take over my network's clock?**
+Only if no better clock is heard, and only on a cable. `--no-serve` stops it from ever leading. See [PTP clocks, simply](PTP-basics-and-domains).
+
+**Can it play encrypted streams?**
+No. It lists them with `!` and refuses them.
+
+**How long is the delay?**
+10 ms from the time stamp to the playout by default, plus what your sound card needs.
+
+**Is it AES67 compliant? Is it certified?**
+Nobody has certified it. It implements AES67, with the departures listed in [Standards and departures](Standards-and-departures).
+
+**Does it work across the internet?**
+No. AES67 is for a local network, and nothing here encrypts the audio. See [In development](In-development).
+
+**Windows?**
+Not supported yet. It builds and passes its tests on loopback.
+
+**Intel Mac?**
+There is no ready-made program and nobody has tried one. You can build it from source.
+
+**What does it cost?**
+Nothing. It is free software under AGPL-3.0-or-later. A maker who cannot ship AGPL code can ask for a [commercial exception](https://github.com/Anyway-Audio/anyway-stream/blob/main/COMMERCIAL.md).
+
+**Which commands existed before?**
+It was called Paradiso until 2026-12-17. The old `paradiso` crates are retired.

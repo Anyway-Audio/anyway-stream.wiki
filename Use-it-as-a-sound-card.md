@@ -1,5 +1,7 @@
 # Use it as a sound card
 
+> **The easy way on Linux and Mac is Anyway Route**, which sets a card up for you: [Anyway Route, the sound card](https://github.com/Anyway-Audio/anyway-route/wiki/The-sound-card). This page is about the `anyway` command's own cards.
+
 Anyway Stream can show your computer a sound card whose channels are AES67 streams. Programs play to it, and the audio goes out on the network. Programs record from it, and the audio comes in from the network.
 
 **The sound cards are alpha.** They are on their own track, separate from the library and the command, and change on their own schedule.
@@ -24,7 +26,7 @@ cargo build --release -p anyway-cli --features pipewire
 sudo setcap cap_net_bind_service,cap_sys_nice+ep target/release/anyway
 ```
 
-(Other distributions: use their names for the two development packages. Only Fedora has been tried, so those names are untested advice.)
+(On Debian and Ubuntu the packages are `libpipewire-0.3-dev` and `libclang-dev`. Only Fedora has been tried here.)
 
 ### Send what programs play
 
@@ -78,7 +80,7 @@ Notes from the docs:
 - Single-user Macs only for now.
 - Apple silicon has been tried. Intel Macs have never been run.
 - Since the plug-in build of 2026-12-13 the card's clock runs with no program open, so the command locks a few seconds after it starts (5 s on a private PTP domain, 12 s on a Dante device's clock, as measured). With an older plug-in it locks only once a program uses the card, and says "waiting for a program to use the card": start the program, or reinstall the plug-in.
-- `anyway card` serves PTP as the other commands do: whenever its clock is the best on the network, on a wired link only (0.1.0-beta.4 and later; before, only with `--grandmaster`). `--no-serve` only follows. It refuses `--ptp-profile st2059-2`.
+- `anyway card` serves PTP as the other commands do: whenever its clock is the best on the network, on a wired link only. `--no-serve` only follows. It refuses `--ptp-profile st2059-2`.
 - On the Wi-Fi network tried, the PTP lock was too noisy for the card to follow and sends stayed silent. Use a wired link.
 - A send from the card goes on one network only, not two.
 
@@ -95,5 +97,3 @@ Not supported. There is no usable sound card. The state, from [docs/platforms.md
 ## Without a sound server
 
 The Linux card goes through PipeWire. A card for programs that open ALSA directly, with no sound server, would need a kernel driver. The project's notes describe that as possible future work, and none has been started.
-
-Draws on: [docs/sound-cards.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/sound-cards.md), [docs/platforms.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/platforms.md), [docs/linux-sound-card.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/linux-sound-card.md), [macos-driver/docs/sound-card.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/macos-driver/docs/sound-card.md), [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md), [windows-driver/README.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/windows-driver/README.md).

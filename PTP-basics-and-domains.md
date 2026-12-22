@@ -1,78 +1,100 @@
-# PTP basics and domains
+# PTP clocks, simply
 
-AES67 devices share one clock over the network. The protocol is PTP (IEEE 1588). Anyway Stream follows a PTP clock, and can serve one.
+Every AES67 device on a network must agree on the time. PTP (IEEE 1588) is how they do it. If the clock is wrong, audio clicks, drops or stays silent.
 
-## The short version
+This page explains the clock for every Anyway product.
 
-- One device on the network is the **grandmaster**. The others follow it.
-- A **domain** is a number from 0 to 255. Devices only listen to PTP in their own domain. Domain 0 is where AES67 devices usually are.
-- PTP uses UDP ports 319 (Sync, Delay_Req) and 320 (Announce, Follow_Up), on multicast group 224.0.1.129.
-- A command that follows PTP sends Delay_Req to the master it follows.
+## Leaders and followers
 
-## The status line
+- One clock **leads**. PTP calls it the grandmaster.
+- All the others **follow** it.
+- Nobody has to choose. Each clock says how good it is, and the best one leads. If it goes away, the next best takes over.
+- One leader is right. Two leaders at once means some devices cannot hear each other. That is a fault.
 
-| Line | Meaning |
+**How "best" is decided.** Clocks compare these in order, and the lower number wins:
+
+1. **priority1**: a number a person can set, 0 to 255.
+2. **Quality**: what the clock says of its time. GPS-locked beats free-running.
+3. **priority2**, then the clock's identity as the tie-break.
+
+What clocks usually announce:
+
+| Clock | priority1 |
 |---|---|
-| `PTP no master` | No master heard on this domain |
-| `PTP locking to ...` | A master is heard. Not enough measurements yet |
-| `PTP locked ...` | Locked. Shows delay, jitter and drift |
-| `PTP grandmaster (this machine) ... (v2.1)` | This machine is serving time |
+| Anyway Route, pinned primary | 1 |
+| Anyway Route, pinned backup | 2 |
+| Most grandmasters, left at the default | 128 |
+| A Dante AVIO in AES67 mode, as we measured it | 249 |
+| A computer running Anyway | 250 |
 
-Each line ends with whether this machine serves, and why not: for example `(following; serves if it becomes the best clock)`, `(following; not serving: --no-serve given)` or `(not serving: the interface is on Wi-Fi)`.
+So a computer running Anyway follows a Dante device or a grandmaster. It leads only when nothing better is there.
 
-## Following, serving and `--no-serve`
-
-By default, `ptp`, `receive`, `send` and `card` follow the best clock they hear and, on a wired link only, **serve time whenever their own clock is the best on the network**. They listen 6 seconds first. PTP's best master clock algorithm compares priority1 first, then the clock's quality, then priority2, then the identity.
-
-Anyway Stream announces itself honestly as a computer's clock: priority1 250, priority2 128, clockClass 248 (no outside time reference) and accuracy unknown. So:
-
-- a clock announcing priority1 249 or less leads, and Anyway Stream follows it. A Dante AVIO in AES67 mode announced 249 on the project's bench; a GPS-locked grandmaster left at the default 128 leads too;
-- a device announcing 251 or more is led by a computer running Anyway Stream;
-- at 250, quality, then priority2, then identity decide.
-
-All of this is simulated in the library's tests; only the Dante AVIO has been measured, and no computer has served beside it on the bench yet. When this machine takes over it says `PTP: took over as grandmaster, serving its own time`; when a better clock appears it follows it and says `PTP: yielded to ...`. (From 0.1.0-alpha.5 to 0.1.0-beta.3 the commands served only as a clock of last resort, priority 255.)
-
-On a network that carries live audio, read the command reference first, and pass `--no-serve` if you want this machine never to offer time.
-
-| Flag | Effect |
-|---|---|
-| `--no-serve` | Follow only, never serve |
-| `--grandmaster` | Serve at `--priority1` when no better clock is on the network, with an identity from the network card (the same each run). Conflicts with `--no-serve` |
-| `--priority1 <N>` | Election priority, 0 to 255, with `--grandmaster`. Lower wins. Default 250, a computer's. 248 or less leads a Dante unit at 249; do that only on purpose |
-| `--domain <N>` | The PTP domain |
-| `--ptp-minor-version <0\|1>` | PTP 2.1 (IEEE 1588-2019) by default; 0 sends 2.0 for older gear that drops 2.1. Both are heard either way |
-| `--ptp-profile aes67\|st2059-2` | The profile to follow by |
-| `--ptp-on-link-only` | Hear PTP only from addresses on the interface's own subnets or link-local |
-| `--free-run` (send only) | Send with no PTP at all |
-
-Anyway Stream never serves PTP on Wi-Fi or on a link not known to be wired.
-
-The command reference marks every flag that changes what Anyway Stream sends as PTP, because other machines act on it: [docs/COMMAND.md, "What goes on the network"](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md#what-goes-on-the-network-and-ptp-in-particular), with a table of what each command does with and without a master.
-
-## PTP version 2.1 and 2.0
-
-Every PTP message is sent as version 2.1 (IEEE 1588-2019) by default, and each command says so as it starts. Messages of version 2.0 (IEEE 1588-2008) and 2.1 are both heard, and the best clock leads whatever its version. For older gear that drops 2.1, `--ptp-minor-version 0` sends 2.0. (In 0.1.0-beta.4, `card` still sent 2.0; on main it sends 2.1 like the others.) Details: [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md#ptp-version-21-and-20-for-older-gear).
+An Anyway clock always states its true quality. A computer with no outside time says so (clockClass 248, accuracy unknown).
 
 ## Domains
 
-- The default is domain 0.
-- `receive` uses the domain written in the stream's description when it names one, not `--domain`.
-- The ST 2059-2 profile defaults to domain 127. It follows only: `--grandmaster` is refused. It has been tried in simulation and on loopback against Anyway Stream's own clock. No ST 2059-2 grandmaster has been tried. How it qualifies and drops a master: [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md#following-an-smpte-st-2059-2-grandmaster).
+A domain is a number, 0 to 127. Devices hear only their own domain. AES67 devices are normally on **0**. SMPTE ST 2059-2 plants normally use **127**.
 
-If the status says `PTP no master`:
+If nothing locks, check first that every device is on the same domain.
 
-1. **The domain.** A device on another domain is never heard. Check the device's setting and pass the same number.
-2. **The firewall** drops PTP. Open UDP 319 and 320.
-3. **Another network.** The device and this machine must be on the same network (VLAN). PTP here is multicast and is not routed.
+## Serving, or only following
 
-## When no PTP is needed
+On a **wired** link, `ptp`, `receive`, `send` and `card` lead when their clock is the best they hear. They listen for 6 seconds first. On Wi-Fi they never lead.
 
-- `receive --stream-clock` times a stream from its own packets and starts no PTP. For Wi-Fi.
-- A stream whose description names no PTP clock, or whose media clock is the sender's own, starts no PTP either.
-- `send --free-run` sends none.
+| Flag | What it does |
+|---|---|
+| `--no-serve` | Only follow. The safe choice on a network with live audio |
+| `--domain N` | Use another domain |
+| `--grandmaster --priority1 N` | Lead at the priority you give, unless a better clock is there. 248 or less leads a Dante AVIO, so do it only on purpose |
+| `--ptp-minor-version 0` | Send PTP 2.0, for older gear that ignores 2.1 |
+| `--ptp-profile st2059-2` | Follow an ST 2059-2 grandmaster, in domain 127. It never leads |
+| `--aes67-defaults` | Use the default values of AES67 Annex A. See [Standards and departures](Standards-and-departures) |
+| `--ptp-on-link-only` | Listen only to clocks on this subnet |
+| `--ptp-max-step MS` | Do not follow a sudden jump of the leader's time larger than this |
+| `--ptp-hardware-timestamps off` | Do not use the network card's own time stamps (Linux) |
+
+On Linux, a network card with a PTP clock stamps the messages itself where the system allows it. That is more exact: on one Raspberry Pi 5 the median offset was 92 ns, against 227 ns without it.
+
+`receive` uses the domain written in the stream's description, not `--domain`.
+
+## Look at the clock
+
+```
+anyway ptp --interface 192.0.2.10 --no-serve --seconds 60
+anyway ptp query --interface 192.0.2.10
+```
+
+The first follows for a minute and prints the state each second. The second asks every clock what it is, and changes nothing.
+
+| It says | It means | Do this |
+|---|---|---|
+| `PTP no master` | No leader heard in this domain | Check the domain, then the firewall, then that both are on one network |
+| `PTP locking to ...` | A leader is heard; not enough measurements yet | Wait. Up to about 9 seconds |
+| `PTP locked ...` | Good | Nothing |
+| `PTP grandmaster (this machine)` | This computer leads | Fine if there is no other clock. If there should be one, this computer cannot hear it: check the firewall |
+
+## Alarms, and what to do
+
+`anyway` prints these as lines. Anyway Route shows its own alerts on its page: see [Clocks and alarms](https://github.com/Anyway-Audio/anyway-route/wiki/Clocks-and-alarms).
+
+| Line | What happened | What to do |
+|---|---|---|
+| `took over as grandmaster` | No better clock was heard, so this computer leads | If a device should lead, open UDP 319 and 320 and check the domain |
+| `yielded to ...` | A better clock appeared, and is followed | Nothing |
+| `lost grandmaster`, `lock lost` | The leader went quiet | Check its cable and power. Another clock takes over in some seconds |
+| `announces but sends no Sync` | The leader says it is there but gives no time | Restart it, or look at the switch between you |
+| `time stepped by ...` | The leader's time jumped | Once, after a device restarts, is normal. Repeated steps: find out why the leader changes |
+| `the path delay ... went from ... to ...` | The network path changed | Check for a new switch, a loop, or a link that changed speed |
+| `another host seems to be sending Syncs as master ...` | Two devices use one clock identity | Look for a cloned machine, or a device that pretends to be the leader |
+| `Sync failure: the sender's clock runs ...` | A stream's sender is not on your clock | The sender follows a different leader. Fix that; playback goes on by the stream's own timing |
+
+## When PTP is not used
+
+- `anyway receive --stream-clock` times a stream from its own packets. Use it on Wi-Fi. It plays steadily, but not in step with other devices.
+- `anyway send --free-run` sends on this computer's own clock. For tests only.
 
 ## Trust
 
-PTP has no authentication. A host on the network that forges a better master will be followed. Anyway Stream says when a master looks contested. Run it on a trusted network. What is bounded and what is not: [docs/trust-and-the-network.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/trust-and-the-network.md).
+PTP has no passwords. A device that claims to be a better clock is followed. Keep the audio network closed, and see [Firewalls and switches](Firewalls-and-switches#protect-the-clock).
 
-Draws on: [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md) ("What goes on the network, and PTP in particular"), [docs/TROUBLESHOOTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/TROUBLESHOOTING.md) ("PTP does not lock"), [docs/trust-and-the-network.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/trust-and-the-network.md).
+The full rules: [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md#what-goes-on-the-network-and-ptp-in-particular). For a clock with GPS: [Anyway Clock](https://github.com/Anyway-Audio/anyway-clock/wiki).

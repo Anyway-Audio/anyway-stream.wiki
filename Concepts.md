@@ -1,55 +1,67 @@
-# Concepts
+# Glossary
 
-A plain-language glossary for someone new to audio over IP (AoIP).
+The words of network audio, in plain language. This is the shared glossary for every Anyway product. Words of one product only are in [Route's](https://github.com/Anyway-Audio/anyway-route/wiki/Concepts) and [Control's](https://github.com/Anyway-Audio/anyway-control/wiki/Concepts).
 
-**AoIP.** Sending digital audio over an ordinary network (Ethernet and IP) instead of audio cables.
+**AES67.** The standard that lets devices from different makers send each other audio over a network.
 
-**AES67.** A standard from the Audio Engineering Society for carrying audio over IP so that devices from different makers can exchange it. Dante, RAVENNA and others have their own systems. AES67 is the common ground. Dante devices have an "AES67 mode" you turn on.
+**AES70, OCA.** The standard for controlling audio devices over a network. See [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki).
 
-**SMPTE ST 2110-30.** The part of the ST 2110 family that carries audio. It is built on AES67. Anyway Stream implements levels A to CX, shown against hardware at Level A only; nobody has certified it. What is met, clause by clause: [docs/st2110-30.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2110-30.md).
+**AoIP.** Audio over IP: sound sent over an ordinary network.
 
-**RTP.** The packet format that carries the audio samples. Each packet holds a short slice of sound, for example 1 ms.
+**Channel.** One signal in a stream. Stereo is two channels.
 
-**Packet time.** How much sound one packet holds. AES67's usual is 1 ms. A shorter packet time means less delay, and more packets.
+**Class A, B, C.** In ST 2022-7, how far apart in time the two copies of a stream may be.
 
-**Encoding (L16, L24).** How each sample is stored: 16 or 24 bits. L24 is the usual. L20, AM824 (whole AES3 signals, SMPTE ST 2110-31) and F32 (float) also exist in Anyway Stream, but are not AES67.
+**Clock identity.** The eight-byte name of a PTP clock, often made from its network card's address.
 
-**Multicast.** Sending one stream to a group address so that many receivers can listen, and the network copies it only where needed. AES67 streams are usually multicast, in groups like 239.69.x.x.
+**Dante.** Audinate's audio-over-IP system. Many Dante devices can also speak AES67, in "AES67 mode".
 
-**Unicast.** Sending a stream to one address.
+**Domain.** A number that keeps groups of PTP clocks apart.
 
-**IGMP.** How receivers tell the network which multicast groups they want. A switch or router asks "who still wants this group?" every so often. A receiver that does not answer is dropped. This is why a firewall that blocks IGMP stops a stream after about a minute.
+**DSCP.** A mark on a packet that tells a switch how urgent it is.
 
-**IGMP snooping and querier.** A switch feature that sends a group only to ports that asked for it. It needs a querier on the network to work.
+**Follower, leader.** A follower takes its time from the leader. PTP texts also say slave and master.
 
-**SDP.** A small text description of a stream: its name, address, port, format, and clock. A receiver reads it to know how to listen.
+**Flow.** Dante's word for a stream. A multicast AES67 flow is what other makers' gear can hear.
 
-**SAP.** A way to announce SDP descriptions on the network (multicast, UDP port 9875). `anyway discover` listens for SAP.
+**Grandmaster.** The leader of a whole PTP domain.
 
-**RAVENNA discovery.** Finding streams through multicast DNS and RTSP instead of SAP. Anyway Stream supports it but has never run it against a real RAVENNA device.
+**Holdover.** Keeping time by your own crystal after the leader is gone.
 
-**DNS-SD / mDNS.** Finding services by name on a local network. Anyway Stream can also ask an ordinary DNS server for a domain's sessions (`--dns-domain`).
+**IGMP.** How a receiver tells the switch which multicast streams it wants.
 
-**PTP (IEEE 1588).** The protocol that gives every device on the network the same clock. See [PTP basics and domains](PTP-basics-and-domains).
+**IGMP snooping, querier.** Snooping: the switch sends each stream only to the ports that asked. Querier: the one device that keeps asking who still wants it.
 
-**Grandmaster.** The device whose clock everyone follows.
+**Jitter.** Uneven timing.
 
-**Domain.** A numbered PTP group. Devices in different domains do not hear each other. AES67 usually uses domain 0.
+**L16, L24.** Audio stored as 16 or 24 bits a sample. L24 is usual.
 
-**Media clock.** The clock that says which sample is which. A stream carries a timestamp so a receiver can play each sample at the right moment.
+**Link offset.** The delay between a sample's time stamp and its playout.
 
-**Link offset (playout delay).** How long a receiver waits after a sample's timestamp before playing it. It gives late packets time to arrive.
+**mDNS, DNS-SD.** Finding devices by name on a local network. Also called Bonjour.
 
-**Jitter.** Variation in timing. High PTP jitter or high packet jitter causes trouble.
+**Multicast, unicast.** Multicast: one stream to a group address that many can hear. Unicast: one stream to one address.
 
-**Resampling.** Converting between two sample rates, or between two clocks that run at slightly different speeds.
+**NMOS.** AMWA's standards for finding and connecting broadcast devices.
 
-**ST 2022-7.** Seamless protection switching: send the same stream on two networks and take whichever packet arrives first. See [ST 2022-7 redundancy](ST-2022-7-redundancy).
+**Packet time.** How much sound one packet holds. 1 ms is usual.
 
-**Dante.** A commercial AoIP system. Many Dante devices can run in AES67 mode. Dante Controller is its control program.
+**priority1.** The first number PTP clocks compare. Lower leads.
 
-**AES70 / OCA.** A control standard for audio devices: how to read and set gain, mute and so on. See [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki).
+**PTP, IEEE 1588.** The protocol that gives a network one shared time. See [PTP clocks, simply](PTP-basics-and-domains).
 
-**Sound card, virtual.** A card that programs see like any other, but whose channels are network streams. See [Use it as a sound card](Use-it-as-a-sound-card).
+**RAVENNA.** An audio-over-IP technology whose devices can exchange AES67 streams.
 
-Draws on: [README.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/README.md), [docs/how-it-works.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/how-it-works.md), [docs/COMMAND.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/COMMAND.md), [docs/TROUBLESHOOTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/TROUBLESHOOTING.md). Definitions of general terms are the editor's plain wording, not quotations from any standard.
+**RTP.** The packet format that carries the audio.
+
+**SAP.** How AES67 streams are announced on a network.
+
+**SDP.** The small text that describes a stream: name, address, format, clock.
+
+**SMPTE ST 2110.** The broadcast standards for media over IP. Part 30 is audio, and builds on AES67.
+
+**SMPTE ST 2022-7.** Sending the same packets over two networks. See [Redundant streams](ST-2022-7-redundancy).
+
+**Virtual sound card.** A sound card that programs see, whose channels are network streams.
+
+**VLAN.** A separate network inside a switch.

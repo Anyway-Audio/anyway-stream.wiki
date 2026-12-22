@@ -1,0 +1,50 @@
+# Compatibility
+
+What Anyway Stream has been run on. Each line is one run on one set of gear, not a promise for yours.
+
+**Who tested:** every result here is our own. Nobody else has sent a report yet. When one comes, it will be marked "reported".
+
+- **Tested:** run on real gear, and it passed.
+- **Partly:** only some of it, or only inside one computer.
+- **No:** nobody has tried it.
+
+## Devices
+
+| Device | Status | What was seen |
+|---|---|---|
+| Dante AVIO USB-C adapter, AES67 mode: receiving from it | Tested | 8 hours on Linux and on a Mac, nothing lost. 10 minutes on a Raspberry Pi 5. The device sent silence, so the sound itself was not checked |
+| The same: playing our stream | Tested | From Linux, 5 minutes, a clean tone. Not from a Mac |
+| The same: its clock | Tested | We follow it. It follows us when we are given a better priority |
+| Other Dante devices | No | |
+| Other makers' AES67 devices | No | |
+| RAVENNA devices | No | Only against stand-ins |
+| ST 2110-30 devices | No | Levels AX to CX only inside one computer |
+| ST 2022-7 devices | No | Only Anyway to Anyway, inside one computer |
+
+## Computers
+
+| Computer | Status | What was seen |
+|---|---|---|
+| Linux, x86-64 | Tested | One laptop, Fedora 44 and 45. An hour each way with a Mac, every sample the same |
+| Raspberry Pi 5 | Tested | Debian 13. Receiving and clock |
+| Mac, Apple silicon | Tested | macOS 27.2 and 27.3 |
+| Debian 13 | Partly | Installs in a clean container |
+| Other Linux distributions | No | |
+| Intel Mac | No | |
+| Windows 11 | Partly | Tests pass inside one computer. Not supported |
+
+## Networks
+
+| Network | Status | What was seen |
+|---|---|---|
+| Wired, one managed switch | Tested | |
+| 6 GHz Wi-Fi, receiving | Partly | 5 minutes, no packet lost. The delay settled at 118 ms |
+| 2.4 GHz Wi-Fi, receiving | Partly | 4.3 % lost with multicast sent to each client separately, 94 % without |
+| Wi-Fi, sending | Partly | A Dante receiver got it in pieces |
+| Switch with IGMP snooping, various makers | No | |
+| PTP-aware switch, dedicated grandmaster | No | |
+| IPv6 | No | Not built |
+
+The full record: [docs/hardware-results.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/hardware-results.md). Every product in one table: [anyway.audio/compatibility](https://anyway.audio/compatibility/).
+
+**Have something from a "No" line?** [Help wanted](Contributing-and-help-wanted) says what to run and send.
