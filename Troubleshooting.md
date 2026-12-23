@@ -79,7 +79,7 @@ A busy computer, battery power and some USB adapters also add jitter.
 
 ## The sound goes away for seconds
 
-**Update first.** From 0.1.0-beta.3 to 0.1.0-beta.11, a computer that stood still for about a second and a half while it played could fall silent for seconds, on every output, again and again. 0.1.0-beta.12 mends it.
+**Update first.** From 0.1.0-alpha.5 to 0.1.0-beta.11, a computer that stood still for about a second and a half while it played could fall silent for seconds, on every output, again and again. 0.1.0-beta.12 mends it.
 
 **Do you send from a sound card?** The status line counts the packets that went out `without audio`. From 0.1.0-beta.12 it counts every one. Before, some that went out silent after a stall were missing from the count.
 
