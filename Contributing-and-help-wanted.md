@@ -13,7 +13,7 @@ In short: RAVENNA devices, other makers' AES67 devices, IGMP-snooping and PTP-aw
 
 Outside code contributions are on hold until the contributor licence agreement is final. Issues, reports and discussions are welcome now.
 
-Read [CONTRIBUTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/CONTRIBUTING.md) first. It covers the licence (AGPL-3.0-or-later from 0.1.0-beta.3 on; MPL-2.0 for the releases before, from 0.1.0-alpha.3 to 0.1.0-beta.2), the contributor licence agreement ([CLA.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/CLA.md), signed once by adding your GitHub login to `CLA-SIGNATURES`), signing commits off, what not to copy from other implementations or the standards, keeping private network detail out of anything you commit, and the checks to run before a pull request.
+Read [CONTRIBUTING.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/CONTRIBUTING.md) first. It covers the licence (AGPL-3.0-or-later), the contributor licence agreement ([CLA.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/CLA.md), signed once by adding your GitHub login to `CLA-SIGNATURES`), signing commits off, what not to copy from other implementations or the standards, keeping private network detail out of anything you commit, and the checks to run before a pull request.
 
 Related docs:
 
