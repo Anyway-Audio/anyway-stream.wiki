@@ -31,6 +31,7 @@
 **Facts**
 
 - [Compatibility](Compatibility)
+- [Clock accuracy](Clock-accuracy)
 - [Standards and departures](Standards-and-departures)
 - [In development](In-development)
 

@@ -64,7 +64,7 @@ Only one that says its time is true ("traceable"), such as a GPS clock. **A Dant
 
   Take the identity from `leader=` in step 1. A clock that copies a listed identity still gets through.
 
-**How exact is it?** We have not measured it on a real network while it sets the clock.
+**How exact is it?** On simulated networks, 2 µs on a quiet one and 157 µs on a very busy one: [Clock accuracy](Clock-accuracy). We have not measured it on a real network while it sets the clock.
 
 The reference: [docs/ptp-sys.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/ptp-sys.md).
 
