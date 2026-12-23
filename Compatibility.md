@@ -41,7 +41,7 @@ What Anyway Stream has been run on. Each line is one run on one set of gear, not
 | [`anyway ptp sys`](Clock-tools-on-Linux) | Partly | Inside one computer. How exact it is has not been measured |
 | Path delay between neighbours (`p2p`) | Partly | Inside one computer, against `ptp4l` |
 | [Build attestations](Verify-a-download) | Tested | The script and the commands on that page were run on 0.1.0-beta.9, on Linux |
-| The Mac sound card of 0.1.0-beta.10: packets stamped when they are sent | Partly | They arrive 1 ms after their time stamp, not 4, inside one computer. Not yet run on a Mac, nor tried with a Dante device |
+| The Mac sound card of 0.1.0-beta.10: packets stamped when they are sent | Partly | On a Mac, sent and received in the same computer for a minute: 60,002 packets, none lost, 1.0 to 1.6 ms after their time stamp (4 ms before). The sound was silence. Not tried with a Dante device |
 
 The long runs in the other tables were made with earlier versions.
 
