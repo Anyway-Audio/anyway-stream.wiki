@@ -12,7 +12,7 @@ What Anyway Stream has been run on. Each line is one run on one set of gear, not
 
 | Device | Status | What was seen |
 |---|---|---|
-| Dante AVIO USB-C adapter, AES67 mode: receiving from it | Tested | 8 hours on Linux and on a Mac, nothing lost. 10 minutes on a Raspberry Pi 5. The device sent silence, so the sound itself was not checked |
+| Dante AVIO USB-C adapter, AES67 mode: receiving from it | Tested | 8 hours on Linux and on a Mac, nothing lost. 10 minutes on a Raspberry Pi 5. On the Mac, 28,799,719 packets in one run. The device sent silence, so the sound itself was not checked |
 | The same: playing our stream | Tested | From Linux, 5 minutes, a clean tone. Not from a Mac |
 | The same: its clock | Tested | We follow it. It follows us when we are given a better priority |
 | Other Dante devices | No | |
@@ -25,8 +25,8 @@ What Anyway Stream has been run on. Each line is one run on one set of gear, not
 
 | Computer | Status | What was seen |
 |---|---|---|
-| Linux, x86-64 | Tested | One laptop, Fedora 44 and 45. An hour each way with a Mac, every sample the same |
-| Raspberry Pi 5 | Tested | Debian 13. Receiving and clock |
+| Linux, x86-64 | Tested | One laptop, Fedora 44 and 45, kernel 7.3, PipeWire 1.6. An hour each way with a Mac, every sample the same. Pulled cables, a sender switched off and on, and a 71 s sleep: it came back each time, with no restart |
+| Raspberry Pi 5 | Tested | Debian 13. Received, and sent to another Pi, 10 minutes each, nothing lost. Two channels took 0.94 % of one core to receive, 2.2 % to send |
 | Mac, Apple silicon | Tested | macOS 27.2 and 27.3 |
 | Debian 13 | Partly | Installs in a clean container |
 | Other Linux distributions | No | |
@@ -49,13 +49,15 @@ The long runs in the other tables were made with earlier versions.
 | Network | Status | What was seen |
 |---|---|---|
 | Wired, one managed switch | Tested | |
-| 6 GHz Wi-Fi, receiving | Partly | 5 minutes, no packet lost. The delay settled at 118 ms |
+| 6 GHz Wi-Fi, receiving | Partly | 5 minutes, no packet lost. Three short dropouts heard. The delay settled at 118 ms, and at 232 ms after one stall |
 | 2.4 GHz Wi-Fi, receiving | Partly | 4.3 % lost with multicast sent to each client separately, 94 % without |
 | Wi-Fi, sending | Partly | A Dante receiver got it in pieces |
 | Switch with IGMP snooping, various makers | No | |
 | PTP-aware switch, dedicated grandmaster | No | |
-| IPv6 | No | Not built |
+| Taking over as clock leader | Partly | Three Anyway computers on one switch: the leader was stopped, the next took over. Not beside other makers' clocks |
+| IPv6, PTP to one address | No | Not built. A [link between sites](Links-between-sites) can use private IPv6 addresses |
+| Streams to one address | Partly | Sending, inside one computer. Asking a device to send one is not built |
 
-The full record: [docs/hardware-results.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/hardware-results.md). Every product in one table: [anyway.audio/compatibility](https://anyway.audio/compatibility/).
+The full record: [docs/hardware-results.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/hardware-results.md). Every product in short: [anyway.audio/compatibility](https://anyway.audio/compatibility/).
 
 **Have something from a "No" line?** [Help wanted](Contributing-and-help-wanted) says what to run and send.
