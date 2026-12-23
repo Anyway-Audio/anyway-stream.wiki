@@ -10,7 +10,7 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 New in it:
 
-- **Playing takes less of the computer:** a quarter to a half of the processor time it did, with the same sound. Measured on two PCs. Not yet on ARM, so not on a Mac with an M1 or later, or a Raspberry Pi.
+- **Playing takes less of the computer:** a quarter to a half of the processor time it did, with exactly the same sound. Measured on two PCs and a Raspberry Pi 5, not yet on a Mac. On the Pi 5, mixing 31 stereo streams takes about a quarter of one processor core. Receiving them and keeping time come on top.
 - **A security fix for `--dns-domain`.** Do you use it? [Read this](Receive-a-stream#if-you-use---dns-domain).
 - **For programmers:** received sound can be [sent on](Use-the-crates#new-in-010-beta12), and a stream can keep only the channels you use, to save memory.
 
