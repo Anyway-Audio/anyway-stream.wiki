@@ -4,7 +4,7 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.9.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+**Newest release: 0.1.0-beta.10.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
 
 > **Before you update: do you keep a list of clocks that may lead?** Every Anyway Stream clock has a new PTP identity from 0.1.0-beta.9, so an old list refuses the clock it should allow. [What to do, step by step](PTP-basics-and-domains#new-clock-identities-from-010-beta9). If you never made such a list, you need to do nothing.
 
@@ -27,6 +27,7 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 | Fix a problem | [Troubleshooting](Troubleshooting), [FAQ](FAQ) |
 | Look up a word | [Glossary](Concepts) |
 | See what has been tested | [Compatibility](Compatibility) |
+| Read our answers to seven standards | [Keep to the standard](Keep-to-the-standard#our-statements) |
 | See which parts of the standards it follows | [Standards and departures](Standards-and-departures) |
 | Turn the departures off | [Keep to the standard](Keep-to-the-standard) |
 | Use the library | [Use the crates](Use-the-crates) |

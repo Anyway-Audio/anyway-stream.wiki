@@ -9,7 +9,7 @@ Anyway Stream can show your computer a sound card whose channels are AES67 strea
 | | Status |
 |---|---|
 | Linux | A PipeWire card. First version, tried on one machine. |
-| macOS | A Core Audio card. Single-user Macs only for now. |
+| macOS | A Core Audio card, for the user at the screen. |
 | Windows | Not available. Planned. |
 
 ## Linux (PipeWire card)
@@ -77,7 +77,10 @@ anyway --interface 192.0.2.10 card --send "Anyway Mac@1-2" --receive "Mixer@3-4"
 
 Notes from the docs:
 
-- Single-user Macs only for now.
+- One person at the Mac at a time. The card gives its sound only to the programs of the user at the screen. Choosing **Login Window...** stops it at once. Locking the screen does not.
+- **Update everything together.** From 0.1.0-beta.10 the plug-in and the `anyway` command must come from the same release. An older one of either is refused.
+- From 0.1.0-beta.10, if Core Audio restarts or crashes, `anyway card` carries on without a restart.
+- From 0.1.0-beta.10, each packet of a send carries the time it is sent. It arrives 1 ms after that, as measured inside one computer; before, 4 ms. That should suit receivers with little buffer, such as a Dante device in AES67 mode. It has not been run on a Mac or tried with a Dante device yet. A receiver on the same clock plays such a send 3 ms later than before.
 - Apple silicon has been tried. Intel Macs have never been run.
 - Since the plug-in build of 2026-12-13 the card's clock runs with no program open, so the command locks a few seconds after it starts (5 s on a private PTP domain, 12 s on a Dante device's clock, as measured). With an older plug-in it locks only once a program uses the card, and says "waiting for a program to use the card": start the program, or reinstall the plug-in.
 - `anyway card` serves PTP as the other commands do: whenever its clock is the best on the network, on a wired link only. `--no-serve` only follows. It refuses `--ptp-profile st2059-2`.

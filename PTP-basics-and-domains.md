@@ -50,7 +50,7 @@ On a **wired** link, `ptp`, `receive`, `send` and `card` lead when their clock i
 | `--grandmaster --priority1 N` | Lead at the priority you give, unless a better clock is there. 248 or less leads a Dante AVIO, so do it only on purpose |
 | `--ptp-minor-version 0` | Send PTP 2.0, for older gear that ignores 2.1 |
 | `--ptp-profile st2059-2` | Follow an ST 2059-2 grandmaster, in domain 127. It never leads |
-| `--conformance anyway,aes67=strict` | Keep to AES67's own values and rules. See [Keep to the standard](Keep-to-the-standard). It replaces `--aes67-defaults` |
+| `--conformance aes67=strict` | Keep to AES67's own values and rules. See [Keep to the standard](Keep-to-the-standard). It replaces `--aes67-defaults` |
 | `--ptp-profile 1588-e2e` or `1588-p2p` | Use IEEE 1588's own default values |
 | `--ptp-delay-mechanism p2p` | Measure the path between neighbours, for a network whose switches ask for it. Every device on the link must do the same |
 | `--ptp-on-link-only` | Listen only to clocks on this subnet |
@@ -120,7 +120,7 @@ The identity stays the same after a restart. In a container it may not: give one
 
 **Anyway Route 0.1.0-beta.3 still has its old identity.** It is built on an older Anyway Stream. It gets a new one with a later release, and then you do this again for its computers. A clock set up with Anyway Clock keeps its identity: linuxptp runs it.
 
-(0.1.0-beta.8 was never released. If you see its tag, take 0.1.0-beta.9.)
+(0.1.0-beta.8 was never released. If you see its tag, take the newest release.)
 
 ## Alarms, and what to do
 

@@ -2,7 +2,7 @@
 
 What Anyway Stream implements, and where it departs. It was written against the text of the standards, clause by clause. **Nobody has certified it, and we do not claim that it meets every clause.** Numbers are clause numbers.
 
-To turn departures off, use `--conformance`: [Keep to the standard](Keep-to-the-standard). Our AES67 statement, requirement by requirement, is [there](Keep-to-the-standard#our-statement-for-aes67) too.
+To turn departures off, use `--conformance`: [Keep to the standard](Keep-to-the-standard). Our answers to seven standards, requirement by requirement, are [there](Keep-to-the-standard#our-statements) too.
 
 | Standard | In short |
 |---|---|
@@ -18,7 +18,7 @@ To turn departures off, use `--conformance`: [Keep to the standard](Keep-to-the-
 
 ## PTP
 
-| The standard | Anyway Stream | Off with `--conformance anyway,aes67=strict`? |
+| The standard | Anyway Stream | Off with `--conformance aes67=strict`? |
 |---|---|---|
 | priority1 is 128 by default (AES67 A.2.2) | 250, so a computer ranks behind real devices | Yes |
 | Announce every 2 s by default (AES67 A.2.2) | Every second | Yes |
@@ -26,6 +26,7 @@ To turn departures off, use `--conformance`: [Keep to the standard](Keep-to-the-
 | A better clock takes over at once (1588 9.3.3) | It follows until locked, then takes over, so the time does not jump | Yes |
 | A clock may lead as soon as its leader is gone (1588 9.2.6.12) | It waits, up to 64 s, while a better clock heard lately may return | Yes |
 | A worse Announce from the leader counts at once | Only the second in a row counts | Yes |
+| A new leader is weighed by what it announces (1588 9.3.2.3, 9.3.3) | It is followed once it really sends time | Yes, from 0.1.0-beta.10 |
 | All port states of the full state machine (1588 9.2.5) | Three are not built | No |
 | Time comes from PTP (AES67 4.0) | With no lock after 15 s, a stream is played by its own timing | Yes |
 | A receiver does not join a stream of another PTP domain (AES67 8.2) | It joins that domain | No |
@@ -38,6 +39,7 @@ Messages with transportSpecific bit 0 set (1588-2008 D.4) are ignored.
 
 | Point | Anyway Stream |
 |---|---|
+| A packet more than 17 packet times late (AES67 7.5) | Sent all the same, up to 100 ms late, so that a receiver with enough buffer loses nothing. Skipped with `aes67=strict`, from 0.1.0-beta.10 |
 | RTCP (AES67 recommends it) | Not sent |
 | IPv6 (ST 2110-10 recommends it) | Not built |
 | Unicast set-up by SIP (AES67 clause 10.1) | Not built. Exchange SDP instead |
@@ -51,7 +53,7 @@ Messages with transportSpecific bit 0 set (1588-2008 D.4) are ignored.
 - [ST 2110-30, clause by clause](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/st2110-30.md)
 - [Where PTP departs, and why](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/how-it-works.md#ptp-where-the-defaults-depart-from-aes67-and-ieee-1588)
 - [What is not built](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/how-it-works.md#not-built-yet)
-- [The AES67 statement](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/aes67.md): our own assessment, in the form of AES67's Annex G
+- [Our statements](Keep-to-the-standard#our-statements): AES67, ST 2110-10, -30 and -31, ST 2022-7, IEEE 1588 and ST 2059-2
 - [Every known departure, by standard](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/README.md)
 
 Control standards (AES70, NMOS): [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki/Standards-and-departures).

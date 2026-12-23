@@ -4,20 +4,31 @@ Anyway departs from the standards in some places, on purpose. For example, a com
 
 If a plant, a test or a contract asks for the standard's own behaviour, use this switch. New in 0.1.0-beta.9.
 
-## For AES67
+## Use it
+
+For AES67:
 
 ```
-anyway ptp --interface 192.0.2.10 --no-serve --conformance anyway,aes67=strict
+anyway ptp --interface 192.0.2.10 --no-serve --conformance aes67=strict
 ```
 
-It works the same with `send` and `receive`. Two parts, with a comma: `anyway` for everything else, `aes67=strict` for AES67. **`aes67=strict` alone is refused.**
+It works the same with `send` and `receive`. Up to 0.1.0-beta.9 the short form was refused: write `anyway,aes67=strict` there.
 
-For every standard at once: `--conformance strict`.
+| For | Add |
+|---|---|
+| AES67 | `--conformance aes67=strict` |
+| PTP (IEEE 1588) | `--conformance ptp=strict` |
+| ST 2110-10, -30 or -31 | `--conformance st2110-30=strict --ptp-profile st2059-2` (with the part you need) |
+| Every standard at once | `--conformance strict` |
+
+For ST 2110 the second flag is needed: it sets the clock as broadcast plants run it. Without it, a warning says so.
 
 ## What it does
 
 - The clock uses AES67's own default values, and IEEE 1588's own rules for choosing the leader. **Your computer then ranks level with other devices at the usual priority, 128.** It may lead them, a Dante AVIO included. Keep `--no-serve` if it must not.
 - `receive` does not play a stream that names a PTP clock until it has locked to one. After 15 seconds without a lock it stops with an error.
+- From 0.1.0-beta.10, `send` skips a packet that would leave more than 17 packet times late (17 ms at most). You may hear a gap. Without the switch it still sends it, up to 100 ms late.
+- From 0.1.0-beta.10, a better leader is followed at once, even before it sends time. Until it does, there is no clock.
 - A flag that departs is refused. The message gives the setting that allows it. For example, `--stream-clock` needs `--conformance anyway,aes67=strict,aes67.no-ptp=on`.
 - `anyway ptp sys` is refused in the same way.
 
@@ -31,21 +42,26 @@ Conformance: anyway,aes67=strict · active: ... · residual: ...
 
 It replaces `--aes67-defaults`, which still works and prints a warning.
 
-## Our statement for AES67
+## Our statements
 
-AES67 has a form in which a maker answers each requirement. We have filled it in for Anyway Stream 0.1.0-beta.9: [the AES67 statement](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/aes67.md).
+We go through a standard requirement by requirement and publish each answer: a test or a measurement behind each yes, a reason behind each no. From 0.1.0-beta.10 there are seven.
 
-**It is our own assessment.** No outside body has tested it. It says where we depart and what is still open:
+**They are our own assessment.** No outside body has tested any of it. As delivered, without the switch:
 
-| | As delivered | With `anyway,aes67=strict` |
-|---|---|---|
-| Departures | 16 | 8 |
-| Requirements still open | 4 | 3 |
+| Standard | Yes | Partly | No | Not verified |
+|---|---|---|---|---|
+| [AES67-2023](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/aes67.md) | 93 | 5 | 18 | 4 |
+| [SMPTE ST 2110-10:2022](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2110-10.md) | 35 | 4 | 6 | 3 |
+| [SMPTE ST 2110-30:2025](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2110-30.md) | 29 | 4 | 0 | 1 |
+| [SMPTE ST 2110-31:2022](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2110-31.md) | 21 | 6 | 1 | 5 |
+| [SMPTE ST 2022-7:2019](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2022-7.md) | 3 | 5 | 1 | 0 |
+| [IEEE 1588-2019 (PTP)](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/ptp.md) | 52 | 21 | 7 | 6 |
+| [SMPTE ST 2059-2:2021, following](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2059-2.md) | 17 | 6 | 4 | 3 |
 
-- It does not claim AES67's media profile (Annex A), the part with the clock's default values. Not even with the switch.
-- One device has been tried against it: a Dante AVIO, at 48 kHz, 24 bit, 1 ms, 2 channels.
-- It covers `send`, `receive` and `ptp`. It does not cover the sound cards, or playing without PTP.
+Points that only ask for information, or do not apply, are left out.
 
-There is no statement yet for IEEE 1588, ST 2110 or ST 2059-2. What we know of those: [the list by standard](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/README.md).
+- The AES67 statement does not claim AES67's media profile (Annex A), the part with the clock's default values. Not even with the switch.
+- One device has been tried: a Dante AVIO, at 48 kHz, 24 bit, 1 ms, 2 channels.
+- They cover `send`, `receive` and `ptp`. They do not cover the sound cards, or playing without PTP.
 
 In short, with the reasons: [Standards and departures](Standards-and-departures).

@@ -5,8 +5,7 @@
 - **A stream analyzer** that reads a network capture and says what is wrong with a stream.
 - **Encryption in the [links between sites](Links-between-sites),** so that they need no VPN.
 - **The Windows sound card.** The driver's first stage is built. It is not joined to the audio engine.
-- **More statements like the [one for AES67](Keep-to-the-standard#our-statement-for-aes67),** for the other standards.
-
+- **PTP's second priority** as a setting, and **a leap second** announced ahead by our own clock.
 - **Authenticated audio** (SRTP) between Anyway devices, as an option. Only the groundwork is there, and it is off.
 
 ## Planned, not started
