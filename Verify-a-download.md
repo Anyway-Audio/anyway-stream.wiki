@@ -24,19 +24,19 @@ Without `--require-attestation`, and without `gh`, it says `build attestation: N
 
 ## Do it by hand
 
-For the Windows `.zip` this is the only way. Download the file and `SHA256SUMS` from the [release page](https://github.com/Anyway-Audio/anyway-stream/releases/tag/v0.1.0-beta.11). Then, on Linux:
+For the Windows `.zip` this is the only way. Download the file and `SHA256SUMS` from the [release page](https://github.com/Anyway-Audio/anyway-stream/releases/tag/v0.1.0-beta.12). Then, on Linux:
 
 ```
-grep ' anyway-0.1.0-beta.11-x86_64-unknown-linux-gnu' SHA256SUMS | sha256sum -c
+grep ' anyway-0.1.0-beta.12-x86_64-unknown-linux-gnu' SHA256SUMS | sha256sum -c
 ```
 
 On a Mac, use `shasum -a 256 -c` in place of `sha256sum -c`, and `aarch64-apple-darwin` in the name. It must end in `OK`. Then:
 
 ```
-gh attestation verify anyway-0.1.0-beta.11-x86_64-unknown-linux-gnu.tar.gz \
+gh attestation verify anyway-0.1.0-beta.12-x86_64-unknown-linux-gnu.tar.gz \
   --repo Anyway-Audio/anyway-stream \
   --signer-workflow Anyway-Audio/anyway-stream/.github/workflows/release.yml \
-  --source-ref refs/tags/v0.1.0-beta.11 \
+  --source-ref refs/tags/v0.1.0-beta.12 \
   --deny-self-hosted-runners
 ```
 

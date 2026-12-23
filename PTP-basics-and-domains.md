@@ -51,8 +51,8 @@ On a **wired** link, `ptp`, `receive`, `send` and `card` lead when their clock i
 | `--ptp-minor-version 0` | Send PTP 2.0, for older gear that ignores 2.1 |
 | `--ptp-profile st2059-2` | Follow an ST 2059-2 grandmaster, in domain 127. It never leads |
 | `--conformance aes67=strict` | Keep to AES67's own values and rules. See [Keep to the standard](Keep-to-the-standard). It replaces `--aes67-defaults` |
-| `--ptp-profile 1588-e2e` or `1588-p2p` | Use IEEE 1588's own default values. **From 0.1.0-beta.11, with `--grandmaster`, it announces 128, not 250, and so leads a Dante AVIO** |
-| `--priority2 N` | The second priority, 0 to 255. 128 if you leave it out. From 0.1.0-beta.11 |
+| `--ptp-profile 1588-e2e` or `1588-p2p` | Use IEEE 1588's own default values. **From 0.1.0-beta.12, with `--grandmaster`, it announces 128, not 250, and so leads a Dante AVIO** |
+| `--priority2 N` | The second priority, 0 to 255. 128 if you leave it out. From 0.1.0-beta.12 |
 | `--ptp-delay-mechanism p2p` | Measure the path between neighbours, for a network whose switches ask for it. Every device on the link must do the same |
 | `--ptp-on-link-only` | Listen only to clocks on this subnet |
 | `--ptp-max-step MS` | Do not follow a sudden jump of the leader's time larger than this |

@@ -26,6 +26,7 @@ The first takes 5 seconds. The second takes 130 and also hears the switch's IGMP
 | A link between sites does not connect, or drops out | [Links between sites](Links-between-sites#when-it-does-not-work) |
 | `lost` or `late` climbs | [Lost or late packets](#lost-or-late-packets) |
 | Crackles at a Dante device | [Crackles at a Dante device](#crackles-at-a-dante-device) |
+| The sound goes away for seconds, then comes back | [The sound goes away](#the-sound-goes-away-for-seconds) |
 | It receives, but I hear nothing | [Silence](#silence) |
 | `more than one stream is named like that` | Give the whole name, or `"NAME@192.0.2.20"` |
 | A stream is marked `!` | [Receive a stream](Receive-a-stream#a-stream-marked-) |
@@ -75,6 +76,12 @@ What the other clock lines mean: [PTP clocks, simply](PTP-basics-and-domains#ala
 If `anyway send` says its packets leave on time, look at the PTP jitter it prints. Above about 10 µs on a wire, the switch is likely disturbing PTP. Turn on its AES67 or pro-AV profile. On one switch that cured it.
 
 A busy computer, battery power and some USB adapters also add jitter.
+
+## The sound goes away for seconds
+
+**Update first.** From 0.1.0-beta.3 to 0.1.0-beta.11, a computer that stood still for about a second and a half while it played could fall silent for seconds, on every output, again and again. 0.1.0-beta.12 mends it.
+
+**Do you send from a sound card?** The status line counts the packets that went out `without audio`. From 0.1.0-beta.12 it counts every one. Before, some that went out silent after a stall were missing from the count.
 
 ## Silence
 

@@ -30,6 +30,9 @@ Clocks have new identities from 0.1.0-beta.9. Make the list again: [the steps](P
 **Is there a 0.1.0-beta.8?**
 No. It was tagged and never released. Take the newest one.
 
+**What about 0.1.0-beta.11?**
+It was withdrawn, and is not on crates.io. It has [a fault that can take the sound away](Troubleshooting#the-sound-goes-away-for-seconds). Take the newest one.
+
 **Windows?**
 Not supported yet. It builds and passes its tests on loopback.
 

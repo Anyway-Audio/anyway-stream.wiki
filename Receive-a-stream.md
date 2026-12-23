@@ -44,13 +44,13 @@ From a file, from the device, or from a DNS server.
 
 ### If you use `--dns-domain`
 
-> **Security: update to 0.1.0-beta.11.** Before it, somebody on the network could forge the DNS server's answers, and put streams of their own in your list. Only `--dns-domain` has this fault, since 0.1.0-alpha.4. If you cannot update, do not use it on a network you do not trust.
+> **Security: update to 0.1.0-beta.12.** Up to 0.1.0-beta.10, somebody on the network could forge the DNS server's answers, and put streams of their own in your list. Only `--dns-domain` has this fault, since 0.1.0-alpha.4. If you cannot update, do not use it on a network you do not trust.
 >
 > **Still open:** whoever can read the questions on their way can still forge the answers.
 
-**Do you serve sessions with dnsmasq?** Those written into dnsmasq's own settings are not found, as of 0.1.0-beta.11. Until that is mended, add the line `local-ttl=60` to its configuration and restart it.
+**Do you serve sessions with dnsmasq?** Before 0.1.0-beta.12, those written into its own settings were not found. If you cannot update, add the line `local-ttl=60` to its configuration and restart it.
 
-From 0.1.0-beta.11 it also says when it cannot reach the server. It goes on asking, so a computer that starts before its network finds its streams later.
+From 0.1.0-beta.12 it also says when it cannot reach the server. It goes on asking, so a computer that starts before its network finds its streams later.
 
 ## The delay
 

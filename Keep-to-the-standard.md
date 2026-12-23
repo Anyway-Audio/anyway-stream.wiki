@@ -29,8 +29,8 @@ For ST 2110 the second flag is needed: it sets the clock as broadcast plants run
 - `receive` does not play a stream that names a PTP clock until it has locked to one. After 15 seconds without a lock it stops with an error.
 - From 0.1.0-beta.10, `send` skips a packet that would leave more than 17 packet times late (17 ms at most). You may hear a gap. Without the switch it still sends it, up to 100 ms late.
 - From 0.1.0-beta.10, a better leader is followed at once, even before it sends time. Until it does, there is no clock.
-- From 0.1.0-beta.11, for PTP: when the leader goes, the next one has to prove itself again, so the change takes longer. **All clocks must announce at the same interval.** If the leader announces less often than yours expects, yours takes the lead and gives it back, again and again. A warning says when the intervals differ.
-- From 0.1.0-beta.11, for ST 2110: a stream too large for the network, such as a VPN, is refused. Without the switch it is sent in pieces, with a warning. Many receivers ignore those.
+- From 0.1.0-beta.12, for PTP: when the leader goes, the next one has to prove itself again, so the change takes longer. **All clocks must announce at the same interval.** If the leader announces less often than yours expects, yours takes the lead and gives it back, again and again. A warning says when the intervals differ.
+- From 0.1.0-beta.12, for ST 2110: a stream too large for the network, such as a VPN, is refused. Without the switch it is sent in pieces, with a warning. Many receivers ignore those.
 - A flag that departs is refused. The message gives the setting that allows it. For example, `--stream-clock` needs `--conformance anyway,aes67=strict,aes67.no-ptp=on`.
 - `anyway ptp sys` is refused in the same way.
 
@@ -60,7 +60,7 @@ We go through a standard requirement by requirement and publish each answer: a t
 | [IEEE 1588-2019 (PTP)](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/ptp.md) | 64 | 15 | 6 | 1 |
 | [SMPTE ST 2059-2:2021, following](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2059-2.md) | 23 | 3 | 3 | 1 |
 
-These are the statements' own figures, for 0.1.0-beta.11. Points that do not apply, or are answered with information only, are left out.
+These are the statements' own figures, for 0.1.0-beta.12. Points that do not apply, or are answered with information only, are left out.
 
 **Together, the standards ask 357 things of us. 277 are met as delivered, and 298 with the switch.**
 

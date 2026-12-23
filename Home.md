@@ -4,13 +4,15 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.11.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+**Newest release: 0.1.0-beta.12.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+
+> **Please update.** In every version from 0.1.0-beta.3 to 0.1.0-beta.11: if a computer stood still for about a second and a half while it played a stream, the sound could go away for seconds, again and again. This is mended.
 
 New in it:
 
 - **Playing takes less of the computer:** a quarter to a half of the processor time it did, with the same sound. Measured on two PCs. Not yet on ARM, so not on a Mac with an M1 or later, or a Raspberry Pi.
 - **A security fix for `--dns-domain`.** Do you use it? [Read this](Receive-a-stream#if-you-use---dns-domain).
-- **For programmers:** received sound can be [sent on](Use-the-crates#new-in-010-beta11), and a stream can keep only the channels you use, to save memory.
+- **For programmers:** received sound can be [sent on](Use-the-crates#new-in-010-beta12), and a stream can keep only the channels you use, to save memory.
 
 > **Before you update: do you keep a list of clocks that may lead?** Every Anyway Stream clock has a new PTP identity from 0.1.0-beta.9, so an old list refuses the clock it should allow. [What to do, step by step](PTP-basics-and-domains#new-clock-identities-from-010-beta9). If you never made such a list, you need to do nothing.
 
