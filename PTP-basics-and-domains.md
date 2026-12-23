@@ -119,7 +119,7 @@ Where such a list, or a kept identity, can be:
 
 The identity stays the same after a restart. In a container it may not: give one with `--clock-id`.
 
-**Anyway Route 0.1.0-beta.3 still has its old identity.** It is built on an older Anyway Stream. It gets a new one with a later release, and then you do this again for its computers. A clock set up with Anyway Clock keeps its identity: linuxptp runs it.
+**Anyway Route has a new identity from 0.1.0-beta.5.** Up to 0.1.0-beta.3 it had the old one. So do this again when you update its computers. Its own page knows them and raises no alarm. A clock set up with Anyway Clock keeps its identity: linuxptp runs it.
 
 (0.1.0-beta.8 was never released. If you see its tag, take the newest release.)
 

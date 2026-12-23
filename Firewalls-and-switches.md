@@ -44,7 +44,7 @@ sudo ufw allow 8080/tcp            # Anyway Route
 sudo ufw allow 65000:65001/tcp     # Anyway Route
 ```
 
-ufw drops IGMP unless you add the `igmp` line. Anyway Route 0.1.0-beta.3 prints the ufw port lines when it is installed, but **not** the `igmp` line. Add it yourself. (Rules checked with ufw 0.36.2 on Ubuntu 24.04, in a container.)
+ufw drops IGMP unless you add the `igmp` line. Anyway Route prints these lines when it is installed. Versions before 0.1.0-beta.5 left the `igmp` line out: if you set up ufw with one of those, add it. (Rules checked with ufw 0.36.2 on Ubuntu 24.04, in a container.)
 
 ## Mac
 
