@@ -24,7 +24,7 @@ cargo add anyway-stream@=0.1.0-beta.11
 `anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one.
 
 ```
-cargo add anyway-stream-proto0.1.0-beta.12@
+cargo add anyway-stream-proto@0.1.0-beta.12
 ```
 
 **Coming from 0.1.0-beta.7?** A `match` on `phc_tools::ServoKind` needs a `_` arm, `phc_tools::make_servo` takes an oscillator, and `phc_tools::sys::Method` has a new variant. If your program sets `PtpConfig::allowed_grandmasters`, [make that list again](PTP-basics-and-domains#new-clock-identities-from-010-beta9), and show the user what `PtpService::allow_list_warning` says. The rest: [CHANGELOG](https://github.com/Anyway-Audio/anyway-stream/blob/main/CHANGELOG.md).
