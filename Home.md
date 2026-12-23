@@ -6,7 +6,7 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 **Newest release: 0.1.0-beta.12.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
 
-> **Please update.** In rare cases playing fell silent for seconds, in every version from 0.1.0-alpha.5 to 0.1.0-beta.11. This is mended.
+> **Please update.** A stream that was silent for more than 12.4 hours and came back could stop all sound on that card for 2 to 5 seconds, once. In every version from 0.1.0-alpha.5 to 0.1.0-beta.11. [Who meets it](Troubleshooting#the-sound-goes-away-for-seconds).
 
 New in it:
 

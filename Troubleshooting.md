@@ -79,7 +79,9 @@ A busy computer, battery power and some USB adapters also add jitter.
 
 ## The sound goes away for seconds
 
-**Update first.** In rare cases playing fell silent for seconds, in every version from 0.1.0-alpha.5 to 0.1.0-beta.11. 0.1.0-beta.12 mends it.
+**Update first.** A stream that was silent for more than 12.4 hours at 48 kHz (6.2 at 96, 3.1 at 192) and came back could stop all sound on that card for 2 to 5 seconds, once. In every version from 0.1.0-alpha.5 to 0.1.0-beta.11.
+
+You can meet it if you leave `anyway` or its sound card running overnight, for a sender that is switched off. Anyway Route does not have this fault.
 
 **Do you send from a sound card?** The status line counts the packets that went out `without audio`. From 0.1.0-beta.12 it counts every one. Before, some that went out silent after a stall were missing from the count.
 
