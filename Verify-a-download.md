@@ -30,8 +30,6 @@ For the Windows `.zip` this is the only way. Download the file and `SHA256SUMS` 
 grep ' anyway-0.1.0-beta.13-x86_64-unknown-linux-gnu' SHA256SUMS | sha256sum -c
 ```
 
-<!-- CHECKSUMS 0.1.0-beta.13: fill in here once the release page is out -->
-
 On a Mac, use `shasum -a 256 -c` in place of `sha256sum -c`, and `aarch64-apple-darwin` in the name. It must end in `OK`. Then:
 
 ```
