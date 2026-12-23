@@ -35,4 +35,4 @@ The computer was busy with other work, so the last column is rough.
 
 ## Next
 
-We have a version that does much better on busy networks: 19 µs in place of 157. It has a known fault, so it is not in a release. Work on it goes on when we can measure against a GPS clock.
+We have a version that does much better on busy networks: 19 µs in place of 157. It is not in a release, as it has not been checked all the way through. Work on it goes on when we can measure against a GPS clock.
