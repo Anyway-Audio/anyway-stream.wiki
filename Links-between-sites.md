@@ -8,7 +8,7 @@ A VPN is a private tunnel between computers over the internet. [Tailscale](https
 
 ## You need
 
-- Anyway Stream at both ends, the same version at both: 0.1.0-beta.10.
+- Anyway Stream at both ends, the same version at both: 0.1.0-beta.11.
 - A VPN that joins the two computers, and encrypts.
 - UDP port 5010 open in the firewall of the listening computer, on the VPN only.
 - For stereo at 24 bit: 2.7 Mbit/s each way, plus what the VPN adds.

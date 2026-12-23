@@ -27,7 +27,8 @@ To turn departures off, use `--conformance`: [Keep to the standard](Keep-to-the-
 | A clock may lead as soon as its leader is gone (1588 9.2.6.12) | It waits, up to 64 s, while a better clock heard lately may return | Yes |
 | A worse Announce from the leader counts at once | Only the second in a row counts | Yes |
 | A new leader is weighed by what it announces (1588 9.3.2.3, 9.3.3) | It is followed once it really sends time | Yes, from 0.1.0-beta.10 |
-| All port states of the full state machine (1588 9.2.5) | Three are not built | No |
+| All port states of the full state machine (1588 9.2.5) | Three are missing: FAULTY, DISABLED and PASSIVE | No |
+| Clocks not chosen are forgotten (1588 9.3.2.3) | They are remembered, so that the next best is followed at once | Yes, from 0.1.0-beta.11 |
 | Time comes from PTP (AES67 4.0) | With no lock after 15 s, a stream is played by its own timing | Yes |
 | A receiver does not join a stream of another PTP domain (AES67 8.2) | It joins that domain | No |
 
@@ -40,6 +41,8 @@ Messages with transportSpecific bit 0 set (1588-2008 D.4) are ignored.
 | Point | Anyway Stream |
 |---|---|
 | A packet more than 17 packet times late (AES67 7.5) | Sent all the same, up to 100 ms late, so that a receiver with enough buffer loses nothing. Skipped with `aes67=strict`, from 0.1.0-beta.10 |
+| A sender stops when told that a packet did not fit (AES67 6.1.2 recommends it) | It goes on, on purpose. Anyone on the network can send that message, and nobody there may stop a show. Tried on Linux only |
+| No packet is cut in pieces (ST 2110-10 6.3) | A stream too large for the interface goes in pieces, with a warning. Refused with `strict`, from 0.1.0-beta.11 |
 | RTCP (AES67 recommends it) | Not sent |
 | IPv6 (ST 2110-10 recommends it) | Not built |
 | Unicast set-up by SIP (AES67 clause 10.1) | Not built. Exchange SDP instead |
