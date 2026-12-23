@@ -27,6 +27,7 @@ The first takes 5 seconds. The second takes 130 and also hears the switch's IGMP
 | `lost` or `late` climbs | [Lost or late packets](#lost-or-late-packets) |
 | Crackles at a Dante device | [Crackles at a Dante device](#crackles-at-a-dante-device) |
 | The sound goes away for seconds, then comes back | [The sound goes away](#the-sound-goes-away-for-seconds) |
+| Everything I send falls silent for a second (Linux) | [All sends fall silent](#all-sends-fall-silent-for-a-second-linux) |
 | It receives, but I hear nothing | [Silence](#silence) |
 | `more than one stream is named like that` | Give the whole name, or `"NAME@192.0.2.20"` |
 | A stream is marked `!` | [Receive a stream](Receive-a-stream#a-stream-marked-) |
@@ -84,6 +85,19 @@ A busy computer, battery power and some USB adapters also add jitter.
 You can meet it if you leave `anyway` or its sound card running overnight, for a sender that is switched off. Anyway Route does not have this fault.
 
 **Do you send from a sound card?** The status line counts the packets that went out `without audio`. From 0.1.0-beta.12 it counts every one. Before, some that went out silent after a stall were missing from the count.
+
+## All sends fall silent for a second (Linux)
+
+This is a fault in every version from 0.1.0-alpha.4 to 0.1.0-beta.12. **Update to 0.1.0-beta.13.**
+
+You have it if all of this is so:
+
+- The sender is a Linux computer, a Raspberry Pi included.
+- It sends from a sound card that it opens directly.
+- It may use real-time priority: it runs as root, or you gave it `cap_sys_nice` with the `setcap` line.
+- It sends more than one stream. The more streams for each processor core, the more often it comes.
+
+What you notice: every stream stops at the same moment, for about a second, and comes back by itself. The log says nothing. On a Raspberry Pi 5 with six streams it came about every five minutes.
 
 ## Silence
 

@@ -4,11 +4,14 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.12.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+**Newest release: 0.1.0-beta.13.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
 
-> **Please update.** A stream that was silent for more than 12.4 hours and came back could stop all sound on that card for 2 to 5 seconds, once. In every version from 0.1.0-alpha.5 to 0.1.0-beta.11. [Who meets it](Troubleshooting#the-sound-goes-away-for-seconds).
+> **Please update, above all on Linux.** Two faults are mended:
+>
+> - **On Linux,** everything you send from a sound card could fall silent for about a second, every few minutes. In every version from 0.1.0-alpha.4 to 0.1.0-beta.12. [Do I have it?](Troubleshooting#all-sends-fall-silent-for-a-second-linux)
+> - **After a night of silence,** a stream that came back could stop the sound for 2 to 5 seconds, once. Up to 0.1.0-beta.11. [Who meets it](Troubleshooting#the-sound-goes-away-for-seconds).
 
-New in it:
+New in 0.1.0-beta.12:
 
 - **Playing takes less of the computer:** a quarter to a half of the processor time it did, with exactly the same sound. Measured on two PCs and a Raspberry Pi 5, not yet on a Mac. On the Pi 5, mixing 31 stereo streams takes about a quarter of one processor core. Receiving them and keeping time come on top.
 - **A security fix for `--dns-domain`.** Do you use it? [Read this](Receive-a-stream#if-you-use---dns-domain).

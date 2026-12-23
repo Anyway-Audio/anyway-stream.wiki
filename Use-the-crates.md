@@ -1,15 +1,15 @@
 # Use the crates
 
-For Rust programmers. Every example here was compiled against `anyway-stream` 0.1.0-beta.12 with the Anyway Base crates at 0.1.0-beta.12.
+For Rust programmers. Every example here was compiled against `anyway-stream` 0.1.0-beta.13 with the Anyway Base crates at 0.1.0-beta.12.
 
 | Crate | Use it to | No standard library? |
 |---|---|---|
-| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.12) | Find, receive and send streams; run a PTP clock | No |
-| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.12) | Play and capture on sound devices | No |
+| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.13) | Find, receive and send streams; run a PTP clock | No |
+| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.13) | Play and capture on sound devices | No |
 | [`anyway-stream-proto`](https://docs.rs/anyway-stream-proto/0.1.0-beta.12) | Read and write RTP, SDP, SAP and PTP messages | Yes, with `alloc` |
 | [`anyway-ptp-servo`](https://docs.rs/anyway-ptp-servo/0.1.0-beta.12) | Steer a clock from measured offsets | Yes |
 | [`anyway-dns`](https://docs.rs/anyway-dns/0.1.0-beta.12) | Multicast DNS and DNS-SD | Yes, with `alloc` |
-| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.12) | Join a sound card to streams | No |
+| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.13) | Join a sound card to streams | No |
 
 Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development files.
 
@@ -18,7 +18,7 @@ Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development f
 Name the exact version. Cargo does not pick a pre-release by itself, and any beta may change the API.
 
 ```
-cargo add anyway-stream@=0.1.0-beta.12
+cargo add anyway-stream@=0.1.0-beta.13
 ```
 
 `anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one.
