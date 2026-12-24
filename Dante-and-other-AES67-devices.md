@@ -20,7 +20,7 @@ Anyway speaks AES67, not Dante's own protocol. The Dante device must support AES
 1. Send at 48 kHz, L24, 1 ms packets, in a group inside 239.69.0.0/16. Those are Anyway's defaults.
 2. In Dante Controller the stream appears as an AES67 transmitter. Subscribe the receiving channel to it there.
 
-We have played a stream from `anyway send` on an AVIO this way. No Dante device has yet played a send from Anyway **Route**.
+We have played a stream from `anyway send` on an AVIO this way. AVIOs have played sends from Anyway **Route** too, for three hours: [what was tested](https://github.com/Anyway-Audio/anyway-route/wiki/Compatibility).
 
 **Things to know:**
 
