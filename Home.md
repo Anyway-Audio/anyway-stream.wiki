@@ -4,9 +4,18 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.13.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+**Newest release: 0.1.0-beta.14.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
 
-> **Please update, above all on Linux.** Two faults are mended:
+> **New in 0.1.0-beta.14**
+>
+> - **Silence that stayed is gone.** On Wi-Fi, a stream could stay silent for good when the output became slower and the network too. It comes back now, within 0.2 seconds.
+> - **Outputs with a long delay,** such as Bluetooth or AirPlay, stayed silent when the stream was timed by PTP. They should play now. Tested with a simulated output, not with a real one.
+> - **Silence, not noise,** when a sender changes its format before it says so.
+> - `anyway discover` says "announced by" when another computer announces a stream than the one it names. For programmers: [what to do with it](Use-the-crates#who-announced-this-stream).
+>
+> Nothing breaks. Anyway Route 0.1.0-beta.6 is still built on 0.1.0-beta.13.
+
+> **Do you come from 0.1.0-beta.12 or older? Please update, above all on Linux.** Two faults are mended:
 >
 > - **On Linux,** everything you send from a sound card could fall silent for about a second, every few minutes. In every version from 0.1.0-alpha.4 to 0.1.0-beta.12. [Do I have it?](Troubleshooting#all-sends-fall-silent-for-a-second-linux)
 > - **After a night of silence,** a stream that came back could stop the sound for 2 to 5 seconds, once. Up to 0.1.0-beta.11. [Who meets it](Troubleshooting#the-sound-goes-away-for-seconds).

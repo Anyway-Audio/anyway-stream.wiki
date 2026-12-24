@@ -31,7 +31,7 @@ What Anyway Stream has been run on. Each line is one run on one set of gear, not
 | Debian 13 | Partly | Installs in a clean container |
 | Other Linux distributions | No | |
 | Intel Mac | No | |
-| Windows 11 | Partly | Tests pass inside one computer. Not supported |
+| Windows 11 | Partly | Sent a tone by cable to a Mac, a Linux laptop and a Raspberry Pi 5, 30 minutes, with one break of 0.16 s in the sender. No sound card tried. Not supported |
 
 ## Newer parts
 

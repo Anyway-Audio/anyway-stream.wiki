@@ -93,7 +93,7 @@ Full details: [macos-driver/docs/sound-card.md](https://github.com/Anyway-Audio/
 
 Not supported. There is no usable sound card. The state, from [docs/platforms.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/platforms.md#windows):
 
-- The library and command build and pass their tests on one Windows machine, on loopback only, and in CI. Nothing has run on a real Windows network.
+- The library and command build and pass their tests on one Windows machine, on loopback, and in CI. `anyway send` has run there on a real network, with a tone.
 - A kernel driver (`windows-driver/`) is at stage 1. It builds, and passed a first gate in a test-signed virtual machine. It is not signed for release and is not linked to the engine.
 - It is tracked in [issue 25](https://github.com/Anyway-Audio/anyway-stream/issues/25). Windows support is needed for 1.0.
 

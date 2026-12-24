@@ -34,7 +34,7 @@ No. It was tagged and never released. Take the newest one.
 It was withdrawn, and is not on crates.io. It has [a fault that can take the sound away](Troubleshooting#the-sound-goes-away-for-seconds). Take the newest one.
 
 **Windows?**
-Not supported yet. It builds and passes its tests on loopback.
+Not supported yet. The command has sent a tone from a Windows 11 PC to a Mac, a Linux laptop and a Raspberry Pi for 30 minutes, with one break of 0.16 seconds. No sound card has been tried there.
 
 **Intel Mac?**
 There is no ready-made program and nobody has tried one. You can build it from source.
