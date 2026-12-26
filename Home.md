@@ -4,16 +4,24 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.14.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+**Newest release: 0.1.0-beta.15.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
 
-> **New in 0.1.0-beta.14**
+> **New in 0.1.0-beta.15**
 >
-> - **Silence that stayed is gone.** On Wi-Fi, a stream could stay silent for good when the output became slower and the network too. It comes back now, within 0.2 seconds.
-> - **Outputs with a long delay,** such as Bluetooth or AirPlay, stayed silent when the stream was timed by PTP. They should play now. Tested with a simulated output, not with a real one.
-> - **Silence, not noise,** when a sender changes its format before it says so.
-> - `anyway discover` says "announced by" when another computer announces a stream than the one it names. For programmers: [what to do with it](Use-the-crates#who-announced-this-stream).
+> - **A cleaner change from one stream to another** on an output: a smooth 5 ms fade in place of 10 ms.
+> - **No double click in a send** when a busy computer held the sound card's thread. If the card really lost audio, a send is silent a little longer than before.
+> - **A stream sent on two paths keeps its pitch** when a path is lost or comes back, and the sound is back in 0.4 to 1.3 seconds after a cable is plugged in again (before: 3 to 29). Measured with a virtual switch, not a real one.
+> - **`anyway receive NAME` plays only the sender the stream names.** A stream that a gateway passes on unchanged is no longer played this way: receive it from a description file (`--sdp`) without its `a=source-filter` line. [Receive a stream](Receive-a-stream).
+> - **For programmers:** a list of sound outputs, and opening one by its ID. [Use the crates](Use-the-crates#new-in-010-beta15).
 >
-> Nothing breaks. Anyway Route 0.1.0-beta.6 is still built on 0.1.0-beta.13.
+> Nothing breaks. Update from 0.1.0-beta.14 as it is.
+
+In 0.1.0-beta.14:
+
+- **Silence that stayed is gone.** On Wi-Fi, a stream could stay silent for good when the output became slower and the network too. It comes back now, within 0.2 seconds.
+- **Outputs with a long delay,** such as Bluetooth or AirPlay, stayed silent when the stream was timed by PTP. They should play now. Tested with a simulated output, not with a real one.
+- **Silence, not noise,** when a sender changes its format before it says so.
+- `anyway discover` says "announced by" when another computer announces a stream than the one it names. For programmers: [what to do with it](Use-the-crates#who-announced-this-stream).
 
 > **Do you come from 0.1.0-beta.12 or older? Please update, above all on Linux.** Two faults are mended:
 >

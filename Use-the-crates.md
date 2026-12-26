@@ -1,15 +1,15 @@
 # Use the crates
 
-For Rust programmers. Every example here was compiled against `anyway-stream` 0.1.0-beta.14 with the Anyway Base crates at 0.1.0-beta.14.
+For Rust programmers. Every example here was compiled against `anyway-stream` 0.1.0-beta.15 with the Anyway Base crates at 0.1.0-beta.15.
 
 | Crate | Use it to | No standard library? |
 |---|---|---|
-| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.14) | Find, receive and send streams; run a PTP clock | No |
-| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.14) | Play and capture on sound devices | No |
-| [`anyway-stream-proto`](https://docs.rs/anyway-stream-proto/0.1.0-beta.12) | Read and write RTP, SDP, SAP and PTP messages | Yes, with `alloc` |
-| [`anyway-ptp-servo`](https://docs.rs/anyway-ptp-servo/0.1.0-beta.12) | Steer a clock from measured offsets | Yes |
-| [`anyway-dns`](https://docs.rs/anyway-dns/0.1.0-beta.12) | Multicast DNS and DNS-SD | Yes, with `alloc` |
-| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.14) | Join a sound card to streams | No |
+| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.15) | Find, receive and send streams; run a PTP clock | No |
+| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.15) | Play and capture on sound devices | No |
+| [`anyway-stream-proto`](https://docs.rs/anyway-stream-proto/0.1.0-beta.15) | Read and write RTP, SDP, SAP and PTP messages | Yes, with `alloc` |
+| [`anyway-ptp-servo`](https://docs.rs/anyway-ptp-servo/0.1.0-beta.15) | Steer a clock from measured offsets | Yes |
+| [`anyway-dns`](https://docs.rs/anyway-dns/0.1.0-beta.15) | Multicast DNS and DNS-SD | Yes, with `alloc` |
+| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.15) | Join a sound card to streams | No |
 
 Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development files.
 
@@ -18,20 +18,29 @@ Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development f
 Name the exact version. Cargo does not pick a pre-release by itself, and any beta may change the API.
 
 ```
-cargo add anyway-stream@=0.1.0-beta.14
+cargo add anyway-stream@=0.1.0-beta.15
 ```
 
-`anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one.
+`anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one. Anyway Stream 0.1.0-beta.15 asks for 0.1.0-beta.12 or later of them.
 
 ```
-cargo add anyway-stream-proto@0.1.0-beta.12
+cargo add anyway-stream-proto@0.1.0-beta.15
 ```
 
 **Coming from 0.1.0-beta.7?** A `match` on `phc_tools::ServoKind` needs a `_` arm, `phc_tools::make_servo` takes an oscillator, and `phc_tools::sys::Method` has a new variant. If your program sets `PtpConfig::allowed_grandmasters`, [make that list again](PTP-basics-and-domains#new-clock-identities-from-010-beta9), and show the user what `PtpService::allow_list_warning` says. The rest: [CHANGELOG](https://github.com/Anyway-Audio/anyway-stream/blob/main/CHANGELOG.md).
 
 `anyway-stream-proto` and `anyway-dns` are frozen: no breaking change is planned before 1.0. The rest may still change. See [docs/stability.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/stability.md).
 
-## New in 0.1.0-beta.14
+## New in 0.1.0-beta.15
+
+Nothing breaks (`cargo semver-checks`: no break found). Update from 0.1.0-beta.14 as it is.
+
+- **A list of sound outputs, and opening one by its ID.** In `anyway-stream-audio`: `outputs()` gives each output's ID, name, channels and rate, `default_output()` the ID of the one the system uses, and `Output::open_id()` opens one by its ID. What you open so stays on that device, and when it is unplugged it is silent. With ALSA on Linux there is no such ID: `outputs()` lists nothing and `open_id()` refuses. On a Mac only the listing was tried, on Windows nothing yet.
+- **`CaptureReader::stamp_counts()`** says how many late stamps of a sound input were not believed.
+- **`SendSession::withdraw_all`** withdraws many streams at once.
+- **`anyway receive NAME`** plays only the sender that the stream's description names.
+
+## In 0.1.0-beta.14
 
 Nothing breaks. Update from 0.1.0-beta.13 as it is.
 
@@ -73,7 +82,7 @@ fn main() -> std::io::Result<()> {
 
 ## Who announced this stream?
 
-New in 0.1.0-beta.14. Any computer can announce a stream in the name of another. A gateway does so rightly, a stranger does not. The library keeps the two apart, and your program decides:
+Since 0.1.0-beta.14. Any computer can announce a stream in the name of another. A gateway does so rightly, a stranger does not. The library keeps the two apart, and your program decides:
 
 ```rust
 use std::{net::Ipv4Addr, thread::sleep, time::Duration};

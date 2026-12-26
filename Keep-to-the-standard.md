@@ -60,7 +60,7 @@ We go through a standard requirement by requirement and publish each answer: a t
 | [IEEE 1588-2019 (PTP)](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/ptp.md) | 64 | 15 | 6 | 1 |
 | [SMPTE ST 2059-2:2021, following](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2059-2.md) | 23 | 3 | 3 | 1 |
 
-These are the statements' own figures, for 0.1.0-beta.14. Points that do not apply, or are answered with information only, are left out.
+These are the statements' own figures, for 0.1.0-beta.15. Points that do not apply, or are answered with information only, are left out.
 
 **Together, the standards ask 357 things of us. 277 are met as delivered, and 298 with the switch.**
 

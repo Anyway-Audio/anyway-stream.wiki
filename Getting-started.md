@@ -27,7 +27,7 @@ sudo dnf install gcc alsa-lib-devel               # Fedora
 sudo apt install build-essential libasound2-dev   # Debian, Ubuntu, Raspberry Pi OS
 xcode-select --install                            # Mac
 
-cargo install anyway-cli@0.1.0-beta.14 --locked
+cargo install anyway-cli@0.1.0-beta.15 --locked
 ```
 
 **Windows:** the release page has a `.zip`, but Windows is not supported yet.
