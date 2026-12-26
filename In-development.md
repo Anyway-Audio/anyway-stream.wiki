@@ -9,7 +9,7 @@
 
 ## Planned, not started
 
-- **Long fuzzing runs** of every parser. Today they run briefly at each change.
+- **Long fuzzing runs** of every parser. Today they run briefly at each change and for 5 minutes each night.
 - **Windows, supported.** It has sent a tone on a real network. No sound card has been tried.
 - **ST 2022-7 on two real networks.**
 - **1.0,** with a stable API. It needs ST 2110-30, ST 2022-7 and Windows support.

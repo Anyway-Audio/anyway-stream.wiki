@@ -32,6 +32,7 @@
 
 - [Compatibility](Compatibility)
 - [Clock accuracy](Clock-accuracy)
+- [Delay](Where-the-delay-comes-from)
 - [Standards and departures](Standards-and-departures)
 - [In development](In-development)
 

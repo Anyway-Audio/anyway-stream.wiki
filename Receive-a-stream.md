@@ -54,7 +54,7 @@ From 0.1.0-beta.12 it also says when it cannot reach the server. It goes on aski
 
 ## The delay
 
-`--link-offset-ms` sets the delay from a sample's time stamp to its playout: 0 to 2000, 10 by default. When playing, it is what the sound card needs plus 10 ms. Raise it if `late` climbs.
+`--link-offset-ms` sets the delay from a sample's time stamp to its playout: 0 to 2000, 10 by default. When playing, it is what the sound card needs plus 10 ms. Raise it if `late` climbs. What the whole delay is made of: [Delay](Where-the-delay-comes-from).
 
 ## A stream marked `!`
 

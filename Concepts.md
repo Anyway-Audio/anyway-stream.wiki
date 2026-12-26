@@ -38,7 +38,7 @@ The words of network audio, in plain language. This is the shared glossary for e
 
 **L16, L24.** Audio stored as 16 or 24 bits a sample. L24 is usual.
 
-**Link offset.** The delay between a sample's time stamp and its playout.
+**Link offset.** The delay between a sample's time stamp and its playout. See [Delay](Where-the-delay-comes-from).
 
 **mDNS, DNS-SD.** Finding devices by name on a local network. Also called Bonjour.
 

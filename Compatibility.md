@@ -13,7 +13,7 @@ What Anyway Stream has been run on. Each line is one run on one set of gear, not
 | Device | Status | What was seen |
 |---|---|---|
 | Dante AVIO USB-C adapter, AES67 mode: receiving from it | Tested | 8 hours on Linux and on a Mac, nothing lost. 10 minutes on a Raspberry Pi 5. On the Mac, 28,799,719 packets in one run. The device sent silence, so the sound itself was not checked |
-| The same: playing our stream | Tested | From Linux, 5 minutes, a clean tone. Not from a Mac |
+| The same: playing our stream | Tested | From Linux, 5 minutes, a clean tone. Not from a Mac. A run meant for an hour was stopped after 20 minutes with 286 short holes: the sender now and then sent packets about 2 ms late, and the laptop's display driver was the cause. [More](Where-the-delay-comes-from#sending-to-a-dante-device) |
 | The same: its clock | Tested | We follow it. It follows us when we are given a better priority |
 | Other Dante devices | No | |
 | Other makers' AES67 devices | No | |

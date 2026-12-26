@@ -16,7 +16,7 @@ Only if no better clock is heard, and only on a cable. `--no-serve` stops it fro
 No. It lists them with `!` and refuses them.
 
 **How long is the delay?**
-10 ms from the time stamp to the playout by default, plus what your sound card needs.
+10 ms from the time stamp to the playout by default, plus what your sound card needs. From an input to an output it is about 50 ms: [where it comes from](Where-the-delay-comes-from).
 
 **Is it AES67 compliant? Is it certified?**
 Nobody has certified it. It implements AES67, with the departures listed in [Standards and departures](Standards-and-departures). We publish [our own answers](Keep-to-the-standard#our-statements) to seven standards, requirement by requirement.

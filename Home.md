@@ -57,6 +57,7 @@ New in 0.1.0-beta.12:
 | Listen to a stream, or record it | [Receive a stream](Receive-a-stream) |
 | Send a tone or an input | [Send a stream](Send-a-stream) |
 | Understand the clock | [PTP clocks, simply](PTP-basics-and-domains) |
+| Know how long the delay is | [Delay](Where-the-delay-comes-from) |
 | Set the firewall and the switch | [Firewalls and switches](Firewalls-and-switches) |
 | Use Dante or other AES67 devices | [Dante and other AES67 devices](Dante-and-other-AES67-devices) |
 | Send on two networks at once | [Redundant streams (ST 2022-7)](ST-2022-7-redundancy) |
