@@ -62,7 +62,7 @@ We go through a standard requirement by requirement and publish each answer: a t
 
 These are the statements' own figures, for 0.1.0-beta.15. Points that do not apply, or are answered with information only, are left out.
 
-**Together, the standards ask 357 things of us. 277 are met as delivered, and 298 with the switch.**
+**Together, the statements answer 360 points. 279 are met as delivered. The switch meets more; each statement says which.**
 
 - The AES67 statement does not claim AES67's media profile (Annex A), the part with the clock's default values. Not even with the switch.
 - One device has been tried: a Dante AVIO, at 48 kHz, 24 bit, 1 ms, 2 channels.
