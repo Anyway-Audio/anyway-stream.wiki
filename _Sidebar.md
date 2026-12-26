@@ -33,6 +33,8 @@
 - [Compatibility](Compatibility)
 - [Clock accuracy](Clock-accuracy)
 - [Delay](Where-the-delay-comes-from)
+- [Faults we found](https://github.com/Anyway-Audio/anyway-route/wiki/Faults-we-found)
+- [How it is made and tested](https://github.com/Anyway-Audio/anyway-route/wiki/How-it-is-made-and-tested)
 - [Standards and departures](Standards-and-departures)
 - [In development](In-development)
 
