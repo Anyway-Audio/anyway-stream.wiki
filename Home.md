@@ -4,17 +4,30 @@ Anyway Stream sends and receives AES67 network audio, in time with the network's
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.15.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
+**Newest release: 0.1.0-beta.16.** The library and the command are beta. The sound cards are alpha. Windows is not supported yet.
 
-> **New in 0.1.0-beta.15**
+> **New in 0.1.0-beta.16**
 >
-> - **A cleaner change from one stream to another** on an output: a smooth 5 ms fade in place of 10 ms.
-> - **No double click in a send** when a busy computer held the sound card's thread. If the card really lost audio, a send is silent a little longer than before.
-> - **A stream sent on two paths keeps its pitch** when a path is lost or comes back, and the sound is back in 0.4 to 1.3 seconds after a cable is plugged in again (before: 3 to 29). Measured with a virtual switch, not a real one.
-> - **`anyway receive NAME` plays only the sender the stream names.** A stream that a gateway passes on unchanged is no longer played this way: receive it from a description file (`--sdp`) without its `a=source-filter` line. [Receive a stream](Receive-a-stream).
-> - **For programmers:** a list of sound outputs, and opening one by its ID. [Use the crates](Use-the-crates#new-in-010-beta15).
+> - **A stream that plays goes on playing** until the stream that replaces it is there. Before, a new stream could cut off the sound while its own audio was not there yet.
+> - **A computer in two networks hears only the network it listens in** (Linux). Before, with the same multicast group in both, a receive could play, or list, a device of the wrong one.
+> - **A network port that is moved or plugged in again is followed.** A receive or a PTP clock goes on within about a second.
+> - **A stranger on the second path of a redundant pair is not played** when the true sender is silent for a moment.
+> - **A full list of streams (SAP) leaves room for new devices.**
+> - **A sound input asks for real-time priority** (Linux), so a busy computer holds it off less: fewer late stamps and double clicks.
+> - **For programmers:** `PlayerStats::start()`, for a program that took a young stream for one not heard. [Use the crates](Use-the-crates#new-in-010-beta16).
+> - **Known fault:** `anyway link` over a long line can lose the sound one way for up to about 31 seconds when the path changes. [Links between sites](Links-between-sites#known-fault).
 >
-> Nothing breaks. Update from 0.1.0-beta.14 as it is.
+> Nothing breaks. Update from 0.1.0-beta.15 as it is.
+
+In 0.1.0-beta.15:
+
+- **A cleaner change from one stream to another** on an output: a smooth 5 ms fade in place of 10 ms.
+- **No double click in a send** when a busy computer held the sound card's thread. If the card really lost audio, a send is silent a little longer than before.
+- **A stream sent on two paths keeps its pitch** when a path is lost or comes back, and the sound is back in 0.4 to 1.3 seconds after a cable is plugged in again (before: 3 to 29). Measured with a virtual switch, not a real one.
+- **`anyway receive NAME` plays only the sender the stream names.** A stream that a gateway passes on unchanged is no longer played this way: receive it from a description file (`--sdp`) without its `a=source-filter` line. [Receive a stream](Receive-a-stream).
+- **For programmers:** a list of sound outputs, and opening one by its ID. [Use the crates](Use-the-crates#in-010-beta15).
+
+Nothing breaks. Update from 0.1.0-beta.14 as it is.
 
 In 0.1.0-beta.14:
 

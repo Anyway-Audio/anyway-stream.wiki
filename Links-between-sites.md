@@ -8,7 +8,7 @@ A VPN is a private tunnel between computers over the internet. [Tailscale](https
 
 ## You need
 
-- Anyway Stream at both ends, the same version at both: 0.1.0-beta.15.
+- Anyway Stream at both ends, the same version at both: 0.1.0-beta.16.
 - A VPN that joins the two computers, and encrypts.
 - UDP port 5010 open in the firewall of the listening computer, on the VPN only.
 - For stereo at 24 bit: 2.7 Mbit/s each way, plus what the VPN adds.
@@ -91,6 +91,10 @@ If you are not sure that the path is encrypted from end to end, treat it as publ
 - **Between a Mac and a Linux laptop over Tailscale:** 5 minutes, about 300,000 packets each way, none lost. One short dropout.
 
 **Not tested:** two sites across the real internet, an hour between two computers, playing to a sound card over a link, and links on Windows. [Your report helps](Contributing-and-help-wanted).
+
+## Known fault
+
+On a long line (a round trip of more than about 50 ms), the sound may be lost one way for up to about 31 seconds when the path changes. This happens, for example, when a router maps a new port. 0.1.0-beta.15 has it too. It is to be mended in the next version.
 
 ## Good to know
 

@@ -1,15 +1,15 @@
 # Use the crates
 
-For Rust programmers. Every example here was compiled against `anyway-stream` 0.1.0-beta.15 with the Anyway Base crates at 0.1.0-beta.15.
+For Rust programmers. Every example here was compiled against `anyway-stream` 0.1.0-beta.16 with the Anyway Base crates at 0.1.0-beta.15.
 
 | Crate | Use it to | No standard library? |
 |---|---|---|
-| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.15) | Find, receive and send streams; run a PTP clock | No |
-| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.15) | Play and capture on sound devices | No |
+| [`anyway-stream`](https://docs.rs/anyway-stream/0.1.0-beta.16) | Find, receive and send streams; run a PTP clock | No |
+| [`anyway-stream-audio`](https://docs.rs/anyway-stream-audio/0.1.0-beta.16) | Play and capture on sound devices | No |
 | [`anyway-stream-proto`](https://docs.rs/anyway-stream-proto/0.1.0-beta.15) | Read and write RTP, SDP, SAP and PTP messages | Yes, with `alloc` |
 | [`anyway-ptp-servo`](https://docs.rs/anyway-ptp-servo/0.1.0-beta.15) | Steer a clock from measured offsets | Yes |
 | [`anyway-dns`](https://docs.rs/anyway-dns/0.1.0-beta.15) | Multicast DNS and DNS-SD | Yes, with `alloc` |
-| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.15) | Join a sound card to streams | No |
+| [`anyway-card-bridge`](https://docs.rs/anyway-card-bridge/0.1.0-beta.16) | Join a sound card to streams | No |
 
 Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development files.
 
@@ -18,10 +18,10 @@ Rust 1.95 or later. On Linux, `anyway-stream-audio` needs the ALSA development f
 Name the exact version. Cargo does not pick a pre-release by itself, and any beta may change the API.
 
 ```
-cargo add anyway-stream@=0.1.0-beta.15
+cargo add anyway-stream@=0.1.0-beta.16
 ```
 
-`anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one. Anyway Stream 0.1.0-beta.15 asks for 0.1.0-beta.12 or later of them.
+`anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one. Anyway Stream 0.1.0-beta.16 asks for 0.1.0-beta.12 or later of them, and was built and tested with 0.1.0-beta.15.
 
 ```
 cargo add anyway-stream-proto@0.1.0-beta.15
@@ -31,9 +31,17 @@ cargo add anyway-stream-proto@0.1.0-beta.15
 
 `anyway-stream-proto` and `anyway-dns` are frozen: no breaking change is planned before 1.0. The rest may still change. See [docs/stability.md](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/stability.md).
 
-## New in 0.1.0-beta.15
+## New in 0.1.0-beta.16
 
-Nothing breaks (`cargo semver-checks`: no break found). Update from 0.1.0-beta.14 as it is.
+Nothing breaks (`cargo semver-checks`: no break found). Update from 0.1.0-beta.15 as it is.
+
+- **A stream that plays goes on playing until the one that replaces it is there.** A stream added to an output no longer cuts off what plays while its own audio is not there yet, and a stream that is already being received sounds in the next block.
+- **Does your program take a young feed for one not heard?** Ask `PlayerStats::start()` instead. Anyway Route needs its next version for this.
+- **A computer in two networks** hears only the network it listens in (Linux), and **a moved or replugged network port is followed**: a receive or a PTP clock goes on within about a second.
+
+## In 0.1.0-beta.15
+
+Nothing breaks. Update from 0.1.0-beta.14 as it is.
 
 - **A list of sound outputs, and opening one by its ID.** In `anyway-stream-audio`: `outputs()` gives each output's ID, name, channels and rate, `default_output()` the ID of the one the system uses, and `Output::open_id()` opens one by its ID. What you open so stays on that device, and when it is unplugged it is silent. With ALSA on Linux there is no such ID: `outputs()` lists nothing and `open_id()` refuses. On a Mac only the listing was tried, on Windows nothing yet.
 - **`CaptureReader::stamp_counts()`** says how many late stamps of a sound input were not believed.

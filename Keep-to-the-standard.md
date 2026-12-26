@@ -60,7 +60,7 @@ We go through a standard requirement by requirement and publish each answer: a t
 | [IEEE 1588-2019 (PTP)](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/ptp.md) | 64 | 15 | 6 | 1 |
 | [SMPTE ST 2059-2:2021, following](https://github.com/Anyway-Audio/anyway-stream/blob/main/docs/conformance/st2059-2.md) | 23 | 3 | 3 | 1 |
 
-These are the statements' own figures, for 0.1.0-beta.15. Points that do not apply, or are answered with information only, are left out.
+These are the statements' own figures, for 0.1.0-beta.16, counted again from the statements in the repository at that release (`docs/conformance`). Counted: the answers in each statement's own table of statements, the column "As delivered", and checked them against the "Answers, as delivered" line each statement carries. Both agree, and the figures are the same as for 0.1.0-beta.15. Points that do not apply, or are answered with information only, are left out.
 
 **Together, the statements answer 360 points. 279 are met as delivered. The switch meets more; each statement says which.**
 
