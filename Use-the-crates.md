@@ -21,7 +21,7 @@ Name the exact version. Cargo does not pick a pre-release by itself, and any bet
 cargo add anyway-stream@=0.1.0-beta.16
 ```
 
-`anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one. Anyway Stream 0.1.0-beta.16 asks for 0.1.0-beta.12 or later of them, and was built and tested with 0.1.0-beta.15.
+`anyway-stream-proto`, `anyway-ptp-servo` and `anyway-dns` live in [Anyway Base](https://github.com/Anyway-Audio/anyway-base/wiki), which every Anyway product shares. Do not pin these with `=`: name a version, and let cargo take a later one. Anyway Stream 0.1.0-beta.16 asks for 0.1.0-beta.12 or later of them, and was built and tested with 0.1.0-beta.15.
 
 ```
 cargo add anyway-stream-proto@0.1.0-beta.15
